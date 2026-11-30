@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Juveniles BNA · Gimnasio</title>
+<meta name="theme-color" content="#0E1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Juveniles BNA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1116; --panel:#161B22; --panel2:#1E252E; --line:#2A323D;
+  --text:#F2F5F8; --dim:#8A96A3;
+  --or:#2F8FD8; --or-soft:rgba(47,143,216,.15); --or-tint:#9CCBF0;
+  --ok:#3FAE6B; --mid:#D9A441; --bad:#C2475C; --bad-lit:#E88A9B;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) max(15px,env(safe-area-inset-right,0px)) 90px max(15px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;margin:0;font-weight:700;letter-spacing:.01em;text-wrap:balance}
+h1{font-size:34px;line-height:1.05}
+h2{font-size:24px}
+h3{font-size:19px}
+a{color:var(--or-tint)}
+.dim{color:var(--dim)}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+input,select,textarea{font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 13px;width:100%;font-size:16px}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offset:1px;border-color:transparent}
+label{display:block;font-size:12.5px;color:var(--dim);margin:0 0 4px}
+.field{margin-bottom:11px}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>.field{flex:1;min-width:120px}
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 20px;margin-bottom:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:18px solid var(--or-soft)}
+.eyebrow{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--or-tint)}
+.hero h1{margin-top:6px}
+.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{margin:10px 0 0;font-size:14.5px;color:var(--dim);line-height:1.5;position:relative}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:14.5px;padding:12px 18px;border-radius:22px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:#3C4652}
+.btn:focus-visible,.pill:focus-visible,.btn-quiet:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.btn-go{background:var(--or);border-color:var(--or);color:#fff;font-weight:600}
+.btn-go:hover{background:#45a0e6}
+.btn-sm{padding:8px 15px;font-size:13px;border-radius:18px;min-height:36px}
+.btn-bad{color:var(--bad-lit);border-color:var(--bad)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-quiet{background:none;border:0;color:var(--dim);font:inherit;font-size:13.5px;padding:5px 0;cursor:pointer}
+.btn-quiet:hover{color:var(--text)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px}
+.gate{max-width:360px;margin:30px auto 0}
+.err{color:var(--bad-lit);font-size:13.5px;margin:9px 0 0;min-height:18px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.topline .btn-quiet{flex:none;min-height:40px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;color:var(--text)}
+.pills{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px;margin-bottom:12px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;border:1px solid var(--line);background:transparent;color:var(--dim);font:inherit;font-size:14px;padding:8px 15px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.pill[data-on="1"]{background:var(--or);color:#fff;border-color:var(--or)}
+.pill small{font-size:11px;opacity:.8;margin-left:4px}
+.pill .tick{color:var(--ok);margin-left:5px;font-weight:700}
+.pill[data-on="1"] .tick{color:#fff}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:1 0 auto;border:0;background:transparent;color:var(--dim);font:inherit;font-size:14px;font-weight:500;padding:9px 12px;border-radius:12px;cursor:pointer}
+.tab[data-on="1"]{background:var(--panel2);color:var(--text)}
+.sub{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin:6px 0 7px}
+.nota{background:var(--or-soft);border:1px solid rgba(47,143,216,.3);border-radius:18px;padding:13px 15px;margin-bottom:14px;font-size:14px}
+.nota-warn{background:rgba(217,164,65,.12);border-color:rgba(217,164,65,.4)}
+.nota-bad{background:rgba(194,71,92,.13);border-color:rgba(232,138,155,.4)}
+.empty{color:var(--dim);font-size:14.5px;text-align:center;padding:28px 10px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:90;max-width:90vw;text-align:center}
+.toast[data-on="1"]{opacity:1}
+/* sesión */
+.ses-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ses-estado{flex:none;font-size:12px;border-radius:999px;padding:4px 10px;background:var(--panel2);color:var(--dim)}
+.ses-estado[data-e="ok"]{background:rgba(63,174,107,.18);color:#8FE0AE}
+.ses-estado[data-e="no"]{background:rgba(194,71,92,.16);color:var(--bad-lit)}
+.prep{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 12px;font-size:13.5px;color:var(--text);text-decoration:none}
+a.chip:hover{border-color:var(--or)}
+.chip .play{color:var(--or);font-size:11px}
+.blk{padding:12px 14px 6px}
+.blk-h{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:var(--or-tint);letter-spacing:.04em}
+.ej{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.blk-h+.ej{border-top:0}
+.reps{flex:none;width:74px;text-align:center;background:var(--or-soft);border-radius:14px;padding:10px 4px}
+.reps-n{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;line-height:1.05;color:var(--or-tint);overflow-wrap:anywhere}
+.reps-l{font-size:10.5px;color:var(--dim);margin-top:2px}
+.ej-c{flex:1;min-width:0}
+.ej-n{font-size:16.5px;font-weight:600;line-height:1.25}
+.ej-n a{color:var(--text);text-decoration:none}
+.ej-n a:hover{color:var(--or-tint)}
+.vid{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--or);text-decoration:none;margin-top:3px}
+.int{display:inline-block;font-size:11.5px;font-weight:600;border-radius:7px;padding:2px 7px;background:var(--panel2);color:var(--text);margin:5px 6px 0 0}
+.obs{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.35}
+.prev{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--or-tint);margin-top:5px}
+.ej-in{flex:none;display:flex;flex-direction:column;gap:5px;width:92px}
+.ej-in input{text-align:center;padding:9px 4px;font-size:15px;border-radius:10px}
+.ej-in label{font-size:10.5px;text-align:center;margin:0}
+.dolor{display:flex;align-items:center;gap:10px;cursor:pointer;font-size:15px;margin:4px 0 10px}
+.dolor input{width:22px;height:22px;accent-color:var(--bad)}
+.acciones{display:flex;gap:9px;flex-wrap:wrap}
+.acciones .btn-go{flex:1}
+/* pausa */
+.pausa{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pausa-t{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:700;color:var(--or-tint);min-width:84px}
+.pausa[data-fin="1"] .pausa-t{color:var(--ok)}
+/* tablas */
+.tscroll{overflow-x:auto;margin:0 -4px;padding:0 4px}
+table.t{border-collapse:collapse;font-size:13px;width:100%}
+.t th,.t td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center;white-space:nowrap}
+.t th{font-weight:600;color:var(--dim);font-size:11.5px}
+.t td.l,.t th.l{text-align:left;position:sticky;left:0;background:var(--panel);white-space:normal;min-width:110px}
+.t .v{font-family:'JetBrains Mono',monospace;font-size:12px}
+.c-ok{color:#8FE0AE;font-weight:700}
+.c-no{color:var(--bad-lit)}
+.c-na{color:var(--line)}
+.pct{font-family:'JetBrains Mono',monospace;font-weight:700}
+/* jugadores */
+.jug{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 15px;margin-bottom:9px}
+.jug h3{font-size:19px}
+.jug p{margin:1px 0 0;font-size:12.5px}
+.punto{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle}
+.barra{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px;max-width:220px}
+.barra i{display:block;height:100%;background:var(--or)}
+/* progreso */
+.prog{padding:13px 15px}
+.prog-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.prog-mejor{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--or-tint);font-weight:700;white-space:nowrap}
+.prog-vals{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:3px}
+.pv{flex:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:5px 8px;text-align:center}
+.pv b{display:block;font-family:'JetBrains Mono',monospace;font-size:12.5px}
+.pv span{font-size:10px;color:var(--dim)}
+svg.spark{display:block;width:100%;height:46px;margin-top:8px}
+.aviso{border-left:4px solid var(--mid)}
+.aviso[data-t="dolor"]{border-left-color:var(--bad)}
+.aviso[data-leido="1"]{opacity:.6}
+.nomen{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.nomen b{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--or-tint)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="dim" style="margin-top:40px">Cargando…</p></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===== Rutina (generada desde el Excel Juveniles_Banco_Nacion_M15-M16_DIC-FEB) ===== */
+const PLAN = [{"id":"dic26","nombre":"Diciembre 26","sesiones":[{"titulo":"SESION 1 · Sentadilla + Press plano","mov":[{"n":"Deep squat ankle mobility","u":"https://www.youtube.com/shorts/sImT8FVMZMk"},{"n":"90/90 hip mobility","u":"https://www.youtube.com/shorts/GC7YJ217uoU"},{"n":"T-spine mobility","u":"https://www.youtube.com/shorts/-zm46W-KzMI"}],"act":[{"n":"Band monster walks 10/10","u":"https://www.youtube.com/shorts/TeyfkdXAgUg"},{"n":"Band pull apart x12","u":"https://www.youtube.com/shorts/SuvO4TBwSu4"},{"n":"Dead bug 8/8","u":"https://www.youtube.com/shorts/fr0kWY9Z-j4"}],"tipo":"fuerza","semanas":["SEMANA 1 · 1 al 6/12","SEMANA 2 · 7 al 13/12","SEMANA 3 · 14 al 20/12","SEMANA 4 · 21 al 27/12","SEMANA 5 · 28/12 al 3/1 · descarga"],"bloques":[{"n":"B.1","ej":[{"n":"box drop landing","u":"https://www.youtube.com/watch?v=5hU-Y9FuwrE","w":[{"sr":"3x4","obs":"caer y frenar 2'' abajo, rodillas hacia afuera","int":"control","sug":null},{"sr":"3x4","obs":"caer y frenar 2'' abajo, rodillas hacia afuera","int":"control","sug":null},{"sr":"3x5","obs":"caer y frenar 2'' abajo, rodillas hacia afuera","int":"control","sug":null},{"sr":"3x5","obs":"caer y frenar 2'' abajo, rodillas hacia afuera","int":"control","sug":null},{"sr":"2x4","obs":"caer y frenar 2'' abajo, rodillas hacia afuera","int":"control","sug":null}]},{"n":"Low box jumps","u":"https://www.youtube.com/shorts/UaWe3mcONjc","w":[{"sr":"3x5","obs":"cajón bajo, caer suave","int":"explosivo","sug":null},{"sr":"3x5","obs":"cajón bajo, caer suave","int":"explosivo","sug":null},{"sr":"4x5","obs":"cajón bajo, caer suave","int":"explosivo","sug":null},{"sr":"4x5","obs":"cajón bajo, caer suave","int":"explosivo","sug":null},{"sr":"2x5","obs":"cajón bajo, caer suave","int":"explosivo","sug":null}]},{"n":"MB chest throw","u":"https://www.youtube.com/shorts/tUzihgaYFuc","w":[{"sr":"3x5","obs":"lanzar lo más fuerte posible","int":"explosivo","sug":null},{"sr":"3x5","obs":"lanzar lo más fuerte posible","int":"explosivo","sug":null},{"sr":"4x5","obs":"lanzar lo más fuerte posible","int":"explosivo","sug":null},{"sr":"4x5","obs":"lanzar lo más fuerte posible","int":"explosivo","sug":null},{"sr":"2x5","obs":"lanzar lo más fuerte posible","int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB tempo back squat","u":"https://www.youtube.com/watch?v=vnPkXKgZdu4","w":[{"sr":"3x10","obs":"rango completo: bajar en 3'' hasta abajo de todo. Técnica antes que peso","int":"RIR 3","sug":null},{"sr":"3x10","obs":"rango completo: bajar en 3'' hasta abajo de todo. Técnica antes que peso","int":"RIR 3","sug":null},{"sr":"4x10","obs":"rango completo: bajar en 3'' hasta abajo de todo. Técnica antes que peso","int":"RIR 3","sug":null},{"sr":"4x12","obs":"rango completo: bajar en 3'' hasta abajo de todo. Técnica antes que peso","int":"RIR 2","sug":null},{"sr":"2x10","obs":"rango completo: bajar en 3'' hasta abajo de todo. Técnica antes que peso","int":"RIR 3 (descarga)","sug":null}]},{"n":"BB tempo bench press","u":"https://www.youtube.com/watch?v=Du6yltvBjyw","w":[{"sr":"3x10","obs":"bajar en 3'' hasta tocar el pecho","int":"RIR 3","sug":null},{"sr":"3x10","obs":"bajar en 3'' hasta tocar el pecho","int":"RIR 3","sug":null},{"sr":"4x10","obs":"bajar en 3'' hasta tocar el pecho","int":"RIR 3","sug":null},{"sr":"4x12","obs":"bajar en 3'' hasta tocar el pecho","int":"RIR 2","sug":null},{"sr":"2x10","obs":"bajar en 3'' hasta tocar el pecho","int":"RIR 3 (descarga)","sug":null}]},{"n":"Australian pull ups","u":"https://www.youtube.com/shorts/qfsEK96Px-E","w":[{"sr":"3x6-10","obs":"regulá con la inclinación: más acostado = más difícil, más parado = más fácil. Pecho a la barra","int":"RIR 3","sug":null},{"sr":"3x8-12","obs":"regulá con la inclinación: más acostado = más difícil, más parado = más fácil. Pecho a la barra","int":"RIR 3","sug":null},{"sr":"3x8-12","obs":"regulá con la inclinación: más acostado = más difícil, más parado = más fácil. Pecho a la barra","int":"RIR 2","sug":null},{"sr":"3x10-12","obs":"regulá con la inclinación: más acostado = más difícil, más parado = más fácil. Pecho a la barra","int":"RIR 2","sug":null},{"sr":"2x6-10","obs":"regulá con la inclinación: más acostado = más difícil, más parado = más fácil. Pecho a la barra","int":"RIR 3 (descarga)","sug":null}]}]},{"n":"B.3","ej":[{"n":"DB bulgarian squats quads","u":"https://www.youtube.com/shorts/uBSoEWZu07k","w":[{"sr":"3x8/8","obs":"rodilla de atrás casi toca el piso","int":"RIR 3","sug":null},{"sr":"3x10/10","obs":"rodilla de atrás casi toca el piso","int":"RIR 3","sug":null},{"sr":"3x10/10","obs":"rodilla de atrás casi toca el piso","int":"RIR 2","sug":null},{"sr":"3x12/12","obs":"rodilla de atrás casi toca el piso","int":"RIR 2","sug":null},{"sr":"2x8/8","obs":"rodilla de atrás casi toca el piso","int":"RIR 3 (descarga)","sug":null}]},{"n":"Tempo push ups","u":"https://www.youtube.com/watch?v=EApf3Oy293w","w":[{"sr":"3xmax","obs":"si pasás de 15, pies arriba de un banco; si no llegás a 6, manos en un banco","int":"bajar en 3'' · dejar 1-2 en reserva","sug":null},{"sr":"3xmax","obs":"si pasás de 15, pies arriba de un banco; si no llegás a 6, manos en un banco","int":"bajar en 3'' · dejar 1-2 en reserva","sug":null},{"sr":"3xmax","obs":"si pasás de 15, pies arriba de un banco; si no llegás a 6, manos en un banco","int":"bajar en 3'' · dejar 1-2 en reserva","sug":null},{"sr":"4xmax","obs":"si pasás de 15, pies arriba de un banco; si no llegás a 6, manos en un banco","int":"bajar en 3'' · dejar 1-2 en reserva","sug":null},{"sr":"2xmax","obs":"si pasás de 15, pies arriba de un banco; si no llegás a 6, manos en un banco","int":"bajar en 3'' · dejar 1-2 en reserva","sug":null}]},{"n":"Copenhagen knee ISO hold","u":"https://www.youtube.com/shorts/Rwap0_j5i5A","w":[{"sr":"3x15''/15''","obs":"apoyo en la rodilla (versión corta)","int":null,"sug":null},{"sr":"3x15''/15''","obs":"apoyo en la rodilla (versión corta)","int":null,"sug":null},{"sr":"3x20''/20''","obs":"apoyo en la rodilla (versión corta)","int":null,"sug":null},{"sr":"3x20''/20''","obs":"apoyo en la rodilla (versión corta)","int":null,"sug":null},{"sr":"2x15''/15''","obs":"apoyo en la rodilla (versión corta)","int":null,"sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 2 · Bisagra + Tracción","mov":[{"n":"World greatest stretch","u":"https://www.youtube.com/shorts/OCXMbIzYJTQ"},{"n":"Cat camel","u":"https://www.youtube.com/shorts/zIKMZf7hKio"},{"n":"Half kneeling hip flexor reach","u":"https://www.youtube.com/watch?v=EzEwkAau3vo"}],"act":[{"n":"BW glute bridge x12","u":"https://www.youtube.com/watch?v=3nFF_dQe8c8"},{"n":"scapular pull ups x8","u":"https://www.youtube.com/watch?v=pE8PJsWEV7k"},{"n":"Hollow hold 15''","u":"https://www.youtube.com/shorts/pN_YFk4Lx8Q"}],"tipo":"fuerza","semanas":["SEMANA 1 · 1 al 6/12","SEMANA 2 · 7 al 13/12","SEMANA 3 · 14 al 20/12","SEMANA 4 · 21 al 27/12","SEMANA 5 · 28/12 al 3/1 · descarga"],"bloques":[{"n":"B.1","ej":[{"n":"KB swing","u":"https://www.youtube.com/shorts/moK1eINw7NY","w":[{"sr":"3x10","obs":"la fuerza sale de la cadera, no de los brazos","int":"explosivo","sug":null},{"sr":"3x10","obs":"la fuerza sale de la cadera, no de los brazos","int":"explosivo","sug":null},{"sr":"4x10","obs":"la fuerza sale de la cadera, no de los brazos","int":"explosivo","sug":null},{"sr":"4x12","obs":"la fuerza sale de la cadera, no de los brazos","int":"explosivo","sug":null},{"sr":"2x10","obs":"la fuerza sale de la cadera, no de los brazos","int":"explosivo","sug":null}]},{"n":"MB Slam","u":"https://www.youtube.com/shorts/reIpHeafMuc","w":[{"sr":"3x5","obs":null,"int":"explosivo","sug":null},{"sr":"3x5","obs":null,"int":"explosivo","sug":null},{"sr":"4x5","obs":null,"int":"explosivo","sug":null},{"sr":"4x5","obs":null,"int":"explosivo","sug":null},{"sr":"2x5","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB tempo rumanian deadlift","u":"https://www.youtube.com/watch?v=-X64pwOykUs","w":[{"sr":"3x10","obs":"bajar en 3'' hasta estirar isquios, espalda neutra","int":"RIR 3","sug":null},{"sr":"3x10","obs":"bajar en 3'' hasta estirar isquios, espalda neutra","int":"RIR 3","sug":null},{"sr":"4x10","obs":"bajar en 3'' hasta estirar isquios, espalda neutra","int":"RIR 3","sug":null},{"sr":"4x12","obs":"bajar en 3'' hasta estirar isquios, espalda neutra","int":"RIR 2","sug":null},{"sr":"2x10","obs":"bajar en 3'' hasta estirar isquios, espalda neutra","int":"RIR 3 (descarga)","sug":null}]},{"n":"Band assisted pull ups","u":"https://www.youtube.com/shorts/65tcjz-ie8o","w":[{"sr":"3x6","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Brazos estirados del todo abajo","int":"RIR 3","sug":null},{"sr":"3x8","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Brazos estirados del todo abajo","int":"RIR 3","sug":null},{"sr":"4x8","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Brazos estirados del todo abajo","int":"RIR 2","sug":null},{"sr":"4x8","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Brazos estirados del todo abajo","int":"RIR 2","sug":null},{"sr":"2x6","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Brazos estirados del todo abajo","int":"RIR 3 (descarga)","sug":null}]},{"n":"DB stand military press","u":"https://www.youtube.com/watch?v=LLmKac0zSKk","w":[{"sr":"3x10","obs":"bajar hasta los hombros, sin arquear la espalda","int":"RIR 3","sug":null},{"sr":"3x10","obs":"bajar hasta los hombros, sin arquear la espalda","int":"RIR 3","sug":null},{"sr":"4x10","obs":"bajar hasta los hombros, sin arquear la espalda","int":"RIR 3","sug":null},{"sr":"4x12","obs":"bajar hasta los hombros, sin arquear la espalda","int":"RIR 2","sug":null},{"sr":"2x10","obs":"bajar hasta los hombros, sin arquear la espalda","int":"RIR 3 (descarga)","sug":null}]}]},{"n":"B.3","ej":[{"n":"Assisted nordics hamstring curl","u":"https://www.youtube.com/shorts/o40Zd3WRbxg","w":[{"sr":"3x4","obs":"con ayuda de banda o compañero","int":"bajada lenta","sug":null},{"sr":"3x5","obs":"con ayuda de banda o compañero","int":"bajada lenta","sug":null},{"sr":"3x5","obs":"con ayuda de banda o compañero","int":"bajada lenta","sug":null},{"sr":"3x6","obs":"con ayuda de banda o compañero","int":"bajada lenta","sug":null},{"sr":"2x4","obs":"con ayuda de banda o compañero","int":"bajada lenta","sug":null}]},{"n":"DB step ups","u":"https://www.youtube.com/shorts/OxWZ-G-RdCM","w":[{"sr":"3x8/8","obs":"cajón a la altura de la rodilla","int":"RIR 3","sug":null},{"sr":"3x10/10","obs":"cajón a la altura de la rodilla","int":"RIR 3","sug":null},{"sr":"3x10/10","obs":"cajón a la altura de la rodilla","int":"RIR 2","sug":null},{"sr":"3x12/12","obs":"cajón a la altura de la rodilla","int":"RIR 2","sug":null},{"sr":"2x8/8","obs":"cajón a la altura de la rodilla","int":"RIR 3 (descarga)","sug":null}]},{"n":"Face pull","u":"https://www.youtube.com/shorts/6-dladd8sTM","w":[{"sr":"3x12","obs":null,"int":"RIR 3","sug":null},{"sr":"3x12","obs":null,"int":"RIR 3","sug":null},{"sr":"3x15","obs":null,"int":"RIR 2","sug":null},{"sr":"3x15","obs":null,"int":"RIR 2","sug":null},{"sr":"2x12","obs":null,"int":"RIR 3 (descarga)","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 3 · Cadera + Inclinado + Remo","mov":[{"n":"Ankle dorsiflexion","u":"https://www.youtube.com/shorts/7jOwuwNk8OM"},{"n":"Cossack squat","u":"https://www.youtube.com/shorts/nFVTuC1jC_I"},{"n":"Bench t-spine extension","u":"https://www.youtube.com/shorts/VfqwqWY9wTs"}],"act":[{"n":"Band clamshell 12/12","u":"https://www.youtube.com/shorts/Hj-2r7OlXuE"},{"n":"PRone YTW x8","u":"https://www.youtube.com/shorts/HvdLRWBprws"},{"n":"Bird dog 8/8","u":"https://www.youtube.com/shorts/BAqsW014YAI"}],"tipo":"fuerza","semanas":["SEMANA 1 · 1 al 6/12","SEMANA 2 · 7 al 13/12","SEMANA 3 · 14 al 20/12","SEMANA 4 · 21 al 27/12","SEMANA 5 · 28/12 al 3/1 · descarga"],"bloques":[{"n":"B.1","ej":[{"n":"SL landing","u":"https://www.youtube.com/watch?v=HN3f1bimGRo","w":[{"sr":"3x3/3","obs":"caer en una pierna y frenar 2''","int":"control","sug":null},{"sr":"3x3/3","obs":"caer en una pierna y frenar 2''","int":"control","sug":null},{"sr":"3x4/4","obs":"caer en una pierna y frenar 2''","int":"control","sug":null},{"sr":"3x4/4","obs":"caer en una pierna y frenar 2''","int":"control","sug":null},{"sr":"2x3/3","obs":"caer en una pierna y frenar 2''","int":"control","sug":null}]},{"n":"Lateral bound + stick","u":"https://www.youtube.com/watch?v=Biqvx8sMuvs","w":[{"sr":"3x3/3","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null},{"sr":"3x3/3","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null},{"sr":"3x4/4","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null},{"sr":"3x4/4","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null},{"sr":"2x3/3","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null}]},{"n":"MB rotational throw","u":"https://www.youtube.com/shorts/02c2YLgF8iE","w":[{"sr":"3x5/5","obs":null,"int":"explosivo","sug":null},{"sr":"3x5/5","obs":null,"int":"explosivo","sug":null},{"sr":"3x5/5","obs":null,"int":"explosivo","sug":null},{"sr":"3x6/6","obs":null,"int":"explosivo","sug":null},{"sr":"2x5/5","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB hip thrust","u":"https://www.youtube.com/shorts/7SCoCTps6t0","w":[{"sr":"3x10","obs":"pausa 1'' arriba, bajar hasta tocar el piso","int":"RIR 3","sug":null},{"sr":"3x10","obs":"pausa 1'' arriba, bajar hasta tocar el piso","int":"RIR 3","sug":null},{"sr":"4x10","obs":"pausa 1'' arriba, bajar hasta tocar el piso","int":"RIR 3","sug":null},{"sr":"4x12","obs":"pausa 1'' arriba, bajar hasta tocar el piso","int":"RIR 2","sug":null},{"sr":"2x10","obs":"pausa 1'' arriba, bajar hasta tocar el piso","int":"RIR 3 (descarga)","sug":null}]},{"n":"DB incline bench press","u":"https://www.youtube.com/shorts/tcw2c5dtqD4","w":[{"sr":"3x10","obs":"bajar hasta estirar el pecho","int":"RIR 3","sug":null},{"sr":"3x10","obs":"bajar hasta estirar el pecho","int":"RIR 3","sug":null},{"sr":"4x10","obs":"bajar hasta estirar el pecho","int":"RIR 3","sug":null},{"sr":"4x12","obs":"bajar hasta estirar el pecho","int":"RIR 2","sug":null},{"sr":"2x10","obs":"bajar hasta estirar el pecho","int":"RIR 3 (descarga)","sug":null}]},{"n":"Chest supported row","u":"https://www.youtube.com/shorts/Kh2WA2Y1M0k","w":[{"sr":"3x10","obs":"estirar bien abajo, apretar 1'' arriba","int":"RIR 3","sug":null},{"sr":"3x10","obs":"estirar bien abajo, apretar 1'' arriba","int":"RIR 3","sug":null},{"sr":"4x10","obs":"estirar bien abajo, apretar 1'' arriba","int":"RIR 3","sug":null},{"sr":"4x12","obs":"estirar bien abajo, apretar 1'' arriba","int":"RIR 2","sug":null},{"sr":"2x10","obs":"estirar bien abajo, apretar 1'' arriba","int":"RIR 3 (descarga)","sug":null}]}]},{"n":"B.3","ej":[{"n":"DB goblet cossack squat","u":"https://www.youtube.com/shorts/XvJ8gtW30ZA","w":[{"sr":"3x6/6","obs":"bajar todo lo que dé la cadera","int":"RIR 3","sug":null},{"sr":"3x8/8","obs":"bajar todo lo que dé la cadera","int":"RIR 3","sug":null},{"sr":"3x8/8","obs":"bajar todo lo que dé la cadera","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"bajar todo lo que dé la cadera","int":"RIR 2","sug":null},{"sr":"2x6/6","obs":"bajar todo lo que dé la cadera","int":"RIR 3 (descarga)","sug":null}]},{"n":"DB Farmer carry","u":"https://www.youtube.com/shorts/Ozp9nI_w4xo","w":[{"sr":"3x20m","obs":"anotá el peso de UNA mancuerna","int":"moderado","sug":null},{"sr":"3x30m","obs":"anotá el peso de UNA mancuerna","int":"moderado","sug":null},{"sr":"3x30m","obs":"anotá el peso de UNA mancuerna","int":"moderado","sug":null},{"sr":"3x40m","obs":"anotá el peso de UNA mancuerna","int":"moderado","sug":null},{"sr":"2x20m","obs":"anotá el peso de UNA mancuerna","int":"moderado","sug":null}]},{"n":"Neck bench iso hold","u":"https://www.youtube.com/shorts/_M6zOSJrZNo","w":[{"sr":"3x10''","obs":"por cada lado: adelante, atrás y costados","int":null,"sug":null},{"sr":"3x15''","obs":"por cada lado: adelante, atrás y costados","int":null,"sug":null},{"sr":"3x15''","obs":"por cada lado: adelante, atrás y costados","int":null,"sug":null},{"sr":"3x20''","obs":"por cada lado: adelante, atrás y costados","int":null,"sug":null},{"sr":"2x10''","obs":"por cada lado: adelante, atrás y costados","int":null,"sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 4 · RESISTENCIA","mov":[{"n":"Ankle mobility","u":"https://www.youtube.com/shorts/hADFNEkh16c"},{"n":"Half kneeling hip flexor reach","u":"https://www.youtube.com/watch?v=EzEwkAau3vo"},{"n":"World greatest stretch","u":"https://www.youtube.com/shorts/OCXMbIzYJTQ"}],"act":[{"n":"High knee skipping 2x20m","u":"https://www.youtube.com/shorts/HQ1HU8d31CY"},{"n":"Power skip 2x20m","u":"https://www.youtube.com/shorts/FTiAjEkqdyQ"},{"n":"Extensive pogo jumps x15","u":"https://www.youtube.com/shorts/HBcqK2LuwUs"}],"tipo":"resistencia","semanas":["SEMANA 1 · 1 al 6/12","SEMANA 2 · 7 al 13/12","SEMANA 3 · 14 al 20/12","SEMANA 4 · 21 al 27/12","SEMANA 5 · 28/12 al 3/1 · descarga"],"bloques":[{"n":"B.1","ej":[{"n":"Carrera continua","u":null,"w":[{"sr":"1x15'","obs":"anotá los km en 'Km recorridos'","int":"RPE 5-6 (se puede hablar)","sug":null},{"sr":"1x20'","obs":"anotá los km en 'Km recorridos'","int":"RPE 5-6 (se puede hablar)","sug":null},{"sr":"1x20'","obs":"anotá los km en 'Km recorridos'","int":"RPE 5-6 (se puede hablar)","sug":null},{"sr":"1x25'","obs":"anotá los km en 'Km recorridos'","int":"RPE 5-6 (se puede hablar)","sug":null},{"sr":"1x15'","obs":"anotá los km en 'Km recorridos'","int":"RPE 5-6 (se puede hablar)","sug":null}]},{"n":"Progresivos 60m","u":null,"w":[{"sr":"4x60m","obs":"volver caminando","int":"RPE 7","sug":null},{"sr":"4x60m","obs":"volver caminando","int":"RPE 7","sug":null},{"sr":"5x60m","obs":"volver caminando","int":"RPE 7","sug":null},{"sr":"5x60m","obs":"volver caminando","int":"RPE 7","sug":null},{"sr":"3x60m","obs":"volver caminando","int":"RPE 7","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas"},{"titulo":"SESION 5 · RESISTENCIA (OPCIONAL)","mov":[{"n":"Ankle mobility","u":"https://www.youtube.com/shorts/hADFNEkh16c"},{"n":"Cat camel","u":"https://www.youtube.com/shorts/zIKMZf7hKio"},{"n":"90/90 hip mobility","u":"https://www.youtube.com/shorts/GC7YJ217uoU"}],"act":[],"tipo":"resistencia","semanas":["SEMANA 1 · 1 al 6/12","SEMANA 2 · 7 al 13/12","SEMANA 3 · 14 al 20/12","SEMANA 4 · 21 al 27/12","SEMANA 5 · 28/12 al 3/1 · descarga"],"bloques":[{"n":"B.1","ej":[{"n":"Trote suave o bici","u":null,"w":[{"sr":"1x20'","obs":"regenerativo; anotá km o minutos","int":"RPE 4-5 (suave)","sug":null},{"sr":"1x25'","obs":"regenerativo; anotá km o minutos","int":"RPE 4-5 (suave)","sug":null},{"sr":"1x25'","obs":"regenerativo; anotá km o minutos","int":"RPE 4-5 (suave)","sug":null},{"sr":"1x30'","obs":"regenerativo; anotá km o minutos","int":"RPE 4-5 (suave)","sug":null},{"sr":"1x20'","obs":"regenerativo; anotá km o minutos","int":"RPE 4-5 (suave)","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series"}],"subtitulo":"JUVENILES BANCO NACIÓN RUGBY · M15 / M16 · DICIEMBRE 2026 · Técnica + hipertrofia · rango completo y bajada controlada","nomen":[["RPE","Escala de percepcion del esfuerzo del 1 al 10"],["RIR","Metodo de repeticiones en reserva (cuantas repeticiones te sobrarian antes de llegar al fallo)"],["SA","Nos referimos a Single Arm (Trabajo a un brazo)"],["SL","Nos referimos a Single leg (Trabajo a una pierna)"],["BW","Nos referimos a Body weight (propio peso corporal)"],["BB","Nos referimos a barbell (BARRA)"],["DB","Nos referimos a dumbell  (MANCUERNA)"],["KB","Nos referimos a ketbell (PESA RUSA)"],["TB","Nos referimos a trap bar (BARRA HEXAGONAL)"],["AMRAP","Nos referimos a as many reps as posible (MAYOR CANTIDAD DE VUELTAS POSIBLE)"],["EMOM","Nos referimos a every minute on a minute (SE COMIENZA EL EJERCICIO CUANDO COMIENZA CADA MINUTO)"],["TC","Nos referimos a time cap (TIEMPO LIMITE QUE TIENE PARA COMPLETARSE UNA SERIE DE EJERCICIOS)"],["FT","Nos referimos a realizar los ejercicios hasta terminarlos (REALIZAR EJERCICIOS MARCADOS Y ANOTAR TIEMPO QUE TARDAMOOS)"],["NUM/NUM","Unilateral (SI APARECE POR EJEMPLO 8/8, SIGNIFICA QUE TENES QUE HACER 8 REPETICIONES DE UN LADO Y 8 DEL OTRO.)"],["PESO UTILIZADO","Peso usado (COLOCAMOS EL PESO TOTAL QUE USAMOS EN LAS SERIES)"],["OBSERVACION","Correciones o detalles en el ejercicio a tener en cuenta"],["PESO SUGERIDO","Peso sugerido (EN PLANES A DISTANCIA, EL PROFESOR COLOCA EL SUPUESTO PESO QUE CREE QUE PUEDE SER EFECTIVO)"],["INTENSIDAD","A que intensidad vamos a trabajar (PUEDE SER PORCENTAJE O MEDIDO POR RPE, RIR)"],["PESO CON BARRAS","Como colocamos el peso (SE COLOCA EL PESO TOTAL, EJ: BARRA 20KG + 10 KILOS POR CADA LADO=40KG)"],["PESO CON MANCUERNA","Como colocamos el peso (SE COLOCA EL PESO TOTAL DE UNA MANCUERNA, EJ: SI HACES BICEP MARTILLO CON LAS DE 10=10"],["PESO CON MANCUERNA X2","Si hacemos un ejercicio que se puede hacer con 1 o 2 mancuenas, EJ: una estocadas, ACLARAR USANDO X2 CUANDO SON 2 MANCUERNAS"],["PESOS SI LAS SERIE ES PIRAMIDAL","( EJ: SI LA SERIES SON 3X10/8/6, UTILIZAR PESO QUE UTILIZAMOS EN CADA SERIE SEGUIDO DE UN (-) EJ: 10K-20K-30K"]]},{"id":"ene27","nombre":"Enero 27","sesiones":[{"titulo":"SESION 1 · Sentadilla + Press plano","mov":[{"n":"Ankle dorsiflexion box","u":"https://www.youtube.com/shorts/V5bbaWk-JyQ"},{"n":"Couch stretch","u":"https://www.youtube.com/shorts/cVqb6UdfIpM"},{"n":"Thoracic opener","u":"https://www.youtube.com/shorts/skcJ5MRCBj4"}],"act":[{"n":"Diagonal monster walk 10/10","u":"https://www.youtube.com/watch?v=ebsbJ9Q93Rc"},{"n":"Band pull apart x15","u":"https://www.youtube.com/shorts/SuvO4TBwSu4"},{"n":"DB unilateral dead bug 8/8","u":"https://www.youtube.com/shorts/VAVrsPX9GHY"}],"tipo":"fuerza","semanas":["SEMANA 1 · 4 al 10/1","SEMANA 2 · 11 al 17/1","SEMANA 3 · 18 al 24/1","SEMANA 4 · 25 al 31/1"],"bloques":[{"n":"B.1","ej":[{"n":"Hurdle jump + stick","u":"https://www.youtube.com/watch?v=IR366Fs_i0A","w":[{"sr":"3x4","obs":"vallas bajas, frenar 2'' al caer","int":"explosivo","sug":null},{"sr":"4x4","obs":"vallas bajas, frenar 2'' al caer","int":"explosivo","sug":null},{"sr":"4x5","obs":"vallas bajas, frenar 2'' al caer","int":"explosivo","sug":null},{"sr":"4x5","obs":"vallas bajas, frenar 2'' al caer","int":"explosivo","sug":null}]},{"n":"Broad jump + stick","u":"https://www.youtube.com/shorts/EVXfmeevztA","w":[{"sr":"3x4","obs":"frenar 2'' al caer","int":"explosivo","sug":null},{"sr":"4x4","obs":"frenar 2'' al caer","int":"explosivo","sug":null},{"sr":"4x5","obs":"frenar 2'' al caer","int":"explosivo","sug":null},{"sr":"4x5","obs":"frenar 2'' al caer","int":"explosivo","sug":null}]},{"n":"MB split stance chest throw","u":"https://www.youtube.com/watch?v=NH8_GJYp7XU","w":[{"sr":"3x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"4x5/5","obs":null,"int":"explosivo","sug":null},{"sr":"4x5/5","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB squat","u":"https://www.youtube.com/shorts/PPmvh7gBTi0","w":[{"sr":"4x10","obs":"rango completo, bajar controlado 2''","int":"RIR 3","sug":null},{"sr":"4x8","obs":"rango completo, bajar controlado 2''","int":"RIR 2","sug":null},{"sr":"4x8","obs":"rango completo, bajar controlado 2''","int":"RIR 2","sug":null},{"sr":"4x8","obs":"rango completo, bajar controlado 2''","int":"RIR 2","sug":null}]},{"n":"BB bench press","u":"https://www.youtube.com/watch?v=ejI1Nlsul9k","w":[{"sr":"4x10","obs":"tocar el pecho en cada rep","int":"RIR 3","sug":null},{"sr":"4x8","obs":"tocar el pecho en cada rep","int":"RIR 2","sug":null},{"sr":"4x8","obs":"tocar el pecho en cada rep","int":"RIR 2","sug":null},{"sr":"4x8","obs":"tocar el pecho en cada rep","int":"RIR 2","sug":null}]},{"n":"DB SA row","u":"https://www.youtube.com/watch?v=xl1YiqQY2vA","w":[{"sr":"3x10/10","obs":"estirar bien abajo","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"estirar bien abajo","int":"RIR 2","sug":null},{"sr":"3x12/12","obs":"estirar bien abajo","int":"RIR 2","sug":null},{"sr":"3x12/12","obs":"estirar bien abajo","int":"RIR 1","sug":null}]}]},{"n":"B.3","ej":[{"n":"DB Front foot elevated split squat","u":"https://www.youtube.com/shorts/YkBERVNEyk0","w":[{"sr":"3x8/8","obs":"pie de adelante sobre disco: más rango","int":"RIR 2","sug":null},{"sr":"3x8/8","obs":"pie de adelante sobre disco: más rango","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"pie de adelante sobre disco: más rango","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"pie de adelante sobre disco: más rango","int":"RIR 1","sug":null}]},{"n":"Band assisted dips","u":"https://www.youtube.com/shorts/yd3bFBUFYZI","w":[{"sr":"3x8","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Bajar hasta 90° de codo","int":"RIR 2","sug":null},{"sr":"3x8","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Bajar hasta 90° de codo","int":"RIR 2","sug":null},{"sr":"3x10","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Bajar hasta 90° de codo","int":"RIR 2","sug":null},{"sr":"3x10","obs":"elegí la banda para llegar justo: más gruesa = más fácil. Bajar hasta 90° de codo","int":"RIR 1","sug":null}]},{"n":"Band neck 4 way iso hold","u":"https://www.youtube.com/shorts/S0f4Y3PbSL4","w":[{"sr":"3x15''","obs":"por cada lado","int":null,"sug":null},{"sr":"3x15''","obs":"por cada lado","int":null,"sug":null},{"sr":"3x20''","obs":"por cada lado","int":null,"sug":null},{"sr":"3x20''","obs":"por cada lado","int":null,"sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 2 · Bisagra + Tracción","mov":[{"n":"World greatest stretch","u":"https://www.youtube.com/shorts/OCXMbIzYJTQ"},{"n":"Hips 90/90","u":"https://www.youtube.com/shorts/6dfkYZm9tpE"},{"n":"Inchworm","u":"https://www.youtube.com/watch?v=0HFXsIMKqUg"}],"act":[{"n":"BW SL glute bridge 10/10","u":"https://www.youtube.com/shorts/qB_bC7-CQjI"},{"n":"scapular pull ups x10","u":"https://www.youtube.com/watch?v=pE8PJsWEV7k"},{"n":"Dead hang 20''","u":"https://www.youtube.com/shorts/PL_5UGrcEc8"}],"tipo":"fuerza","semanas":["SEMANA 1 · 4 al 10/1","SEMANA 2 · 11 al 17/1","SEMANA 3 · 18 al 24/1","SEMANA 4 · 25 al 31/1"],"bloques":[{"n":"B.1","ej":[{"n":"KB swing","u":"https://www.youtube.com/shorts/moK1eINw7NY","w":[{"sr":"4x10","obs":"más peso que en diciembre","int":"explosivo","sug":null},{"sr":"4x10","obs":"más peso que en diciembre","int":"explosivo","sug":null},{"sr":"4x12","obs":"más peso que en diciembre","int":"explosivo","sug":null},{"sr":"4x12","obs":"más peso que en diciembre","int":"explosivo","sug":null}]},{"n":"MB OH throw","u":"https://www.youtube.com/shorts/NktkzTpq1Lo","w":[{"sr":"3x4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4","obs":null,"int":"explosivo","sug":null},{"sr":"4x5","obs":null,"int":"explosivo","sug":null},{"sr":"4x5","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB deadlift","u":"https://www.youtube.com/shorts/Uq0Ub5Qwxa4","w":[{"sr":"4x10","obs":"espalda neutra, barra pegada al cuerpo","int":"RIR 3","sug":null},{"sr":"4x8","obs":"espalda neutra, barra pegada al cuerpo","int":"RIR 2","sug":null},{"sr":"4x8","obs":"espalda neutra, barra pegada al cuerpo","int":"RIR 2","sug":null},{"sr":"4x8","obs":"espalda neutra, barra pegada al cuerpo","int":"RIR 2","sug":null}]},{"n":"ECC pull ups","u":"https://youtu.be/P_BlLZAMjsw?si=CdOZph5Js3IW_dWR","w":[{"sr":"3x4","obs":"subir con salto o ayuda, bajar lento","int":"bajada de 4''","sug":null},{"sr":"4x4","obs":"subir con salto o ayuda, bajar lento","int":"bajada de 4''","sug":null},{"sr":"4x5","obs":"subir con salto o ayuda, bajar lento","int":"bajada de 4''","sug":null},{"sr":"4x5","obs":"subir con salto o ayuda, bajar lento","int":"bajada de 4''","sug":null}]},{"n":"BB OH press","u":"https://www.youtube.com/shorts/zoN5EH50Dro","w":[{"sr":"4x10","obs":"barra desde el pecho hasta bloquear arriba","int":"RIR 3","sug":null},{"sr":"4x8","obs":"barra desde el pecho hasta bloquear arriba","int":"RIR 2","sug":null},{"sr":"4x8","obs":"barra desde el pecho hasta bloquear arriba","int":"RIR 2","sug":null},{"sr":"4x8","obs":"barra desde el pecho hasta bloquear arriba","int":"RIR 2","sug":null}]}]},{"n":"B.3","ej":[{"n":"Band assisted nordics curl","u":"https://www.youtube.com/shorts/4KdfDQy79DA","w":[{"sr":"3x4","obs":null,"int":"bajada lenta","sug":null},{"sr":"3x5","obs":null,"int":"bajada lenta","sug":null},{"sr":"3x5","obs":null,"int":"bajada lenta","sug":null},{"sr":"3x6","obs":null,"int":"bajada lenta","sug":null}]},{"n":"DB Walking lunges","u":"https://www.youtube.com/watch?v=V_WQWYmdsTg","w":[{"sr":"3x8/8","obs":"paso largo, rodilla casi al piso","int":"RIR 2","sug":null},{"sr":"3x8/8","obs":"paso largo, rodilla casi al piso","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"paso largo, rodilla casi al piso","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"paso largo, rodilla casi al piso","int":"RIR 1","sug":null}]},{"n":"DB lateral raises","u":"https://www.youtube.com/shorts/xyK8UiC-BUw?pbjreload=102","w":[{"sr":"3x10","obs":null,"int":"RIR 2","sug":null},{"sr":"3x10","obs":null,"int":"RIR 2","sug":null},{"sr":"3x12","obs":null,"int":"RIR 2","sug":null},{"sr":"3x12","obs":null,"int":"RIR 1","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 3 · Cadera + Inclinado + Remo","mov":[{"n":"Half kneeling ankle dorsiflexion","u":"https://www.youtube.com/watch?v=rdpQ0EjEPbA"},{"n":"90/90 hip lift","u":"https://www.youtube.com/shorts/CC1OtQjFrTM"},{"n":"1/2 kneeling wall t-spine","u":"https://www.youtube.com/shorts/NuDipJO6uck"}],"act":[{"n":"Clamshell with hip lift 10/10","u":"https://www.youtube.com/shorts/us39nzaFu9Q"},{"n":"Wall slides x10","u":"https://www.youtube.com/shorts/i_0zLUcE-zk"},{"n":"Pallof press 10/10","u":"https://www.youtube.com/shorts/6q2n6pxG7jE"}],"tipo":"fuerza","semanas":["SEMANA 1 · 4 al 10/1","SEMANA 2 · 11 al 17/1","SEMANA 3 · 18 al 24/1","SEMANA 4 · 25 al 31/1"],"bloques":[{"n":"B.1","ej":[{"n":"SL broad jump + stick","u":"https://www.youtube.com/shorts/ODk1w6xnR54","w":[{"sr":"3x3/3","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null},{"sr":"3x3/3","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null},{"sr":"4x3/3","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null},{"sr":"4x3/3","obs":"frenar 2'' en una pierna","int":"explosivo","sug":null}]},{"n":"Lateral bound + stick","u":"https://www.youtube.com/watch?v=Biqvx8sMuvs","w":[{"sr":"3x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"4x5/5","obs":null,"int":"explosivo","sug":null}]},{"n":"MB split stance rotational throw","u":"https://www.youtube.com/watch?v=q66AMNizI0o","w":[{"sr":"3x5/5","obs":null,"int":"explosivo","sug":null},{"sr":"3x5/5","obs":null,"int":"explosivo","sug":null},{"sr":"4x5/5","obs":null,"int":"explosivo","sug":null},{"sr":"4x5/5","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB hip thrust","u":"https://www.youtube.com/shorts/7SCoCTps6t0","w":[{"sr":"4x10","obs":"pausa 1'' arriba","int":"RIR 3","sug":null},{"sr":"4x8","obs":"pausa 1'' arriba","int":"RIR 2","sug":null},{"sr":"4x8","obs":"pausa 1'' arriba","int":"RIR 2","sug":null},{"sr":"4x8","obs":"pausa 1'' arriba","int":"RIR 2","sug":null}]},{"n":"BB incline bench press","u":"https://www.youtube.com/shorts/HImp2-LuihU","w":[{"sr":"4x10","obs":"tocar el pecho en cada rep","int":"RIR 3","sug":null},{"sr":"4x8","obs":"tocar el pecho en cada rep","int":"RIR 2","sug":null},{"sr":"4x8","obs":"tocar el pecho en cada rep","int":"RIR 2","sug":null},{"sr":"4x8","obs":"tocar el pecho en cada rep","int":"RIR 2","sug":null}]},{"n":"BB pendlay row","u":"https://www.youtube.com/shorts/tYxEGi7ir4I","w":[{"sr":"4x10","obs":"barra al piso en cada rep","int":"RIR 3","sug":null},{"sr":"4x8","obs":"barra al piso en cada rep","int":"RIR 2","sug":null},{"sr":"4x8","obs":"barra al piso en cada rep","int":"RIR 2","sug":null},{"sr":"4x8","obs":"barra al piso en cada rep","int":"RIR 2","sug":null}]}]},{"n":"B.3","ej":[{"n":"DB SL rumanian deadlift","u":"https://www.youtube.com/shorts/s32cCgmRV3I","w":[{"sr":"3x8/8","obs":"bajar hasta estirar isquio","int":"RIR 2","sug":null},{"sr":"3x8/8","obs":"bajar hasta estirar isquio","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"bajar hasta estirar isquio","int":"RIR 2","sug":null},{"sr":"3x10/10","obs":"bajar hasta estirar isquio","int":"RIR 1","sug":null}]},{"n":"DB heavy farmer carry","u":"https://www.youtube.com/shorts/7j-2kXgOSq4","w":[{"sr":"3x30m","obs":"anotá el peso de UNA mancuerna","int":"pesado","sug":null},{"sr":"3x30m","obs":"anotá el peso de UNA mancuerna","int":"pesado","sug":null},{"sr":"3x40m","obs":"anotá el peso de UNA mancuerna","int":"pesado","sug":null},{"sr":"3x40m","obs":"anotá el peso de UNA mancuerna","int":"pesado","sug":null}]},{"n":"Neck scrum position with iso hold row","u":"https://www.youtube.com/shorts/ofIRuZ0ih3U","w":[{"sr":"3x10''","obs":null,"int":null,"sug":null},{"sr":"3x15''","obs":null,"int":null,"sug":null},{"sr":"3x15''","obs":null,"int":null,"sug":null},{"sr":"3x20''","obs":null,"int":null,"sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 4 · RESISTENCIA","mov":[{"n":"Ankle mobility","u":"https://www.youtube.com/shorts/hADFNEkh16c"},{"n":"Half kneeling hip flexor reach","u":"https://www.youtube.com/watch?v=EzEwkAau3vo"},{"n":"World greatest stretch","u":"https://www.youtube.com/shorts/OCXMbIzYJTQ"}],"act":[{"n":"High knee skipping 2x20m","u":"https://www.youtube.com/shorts/HQ1HU8d31CY"},{"n":"Power skip 2x20m","u":"https://www.youtube.com/shorts/FTiAjEkqdyQ"},{"n":"Forward pogo jumps x15","u":"https://www.youtube.com/shorts/lk5i8VzhoI8"}],"tipo":"resistencia","semanas":["SEMANA 1 · 4 al 10/1","SEMANA 2 · 11 al 17/1","SEMANA 3 · 18 al 24/1","SEMANA 4 · 25 al 31/1"],"bloques":[{"n":"B.1","ej":[{"n":"Trote entrada en calor","u":null,"w":[{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null},{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null},{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null},{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null}]},{"n":"Intervalos largos","u":null,"w":[{"sr":"4x3' p2'","obs":"pausa trotando suave; anotá los metros de cada uno","int":"RPE 7-8","sug":null},{"sr":"5x3' p2'","obs":"pausa trotando suave; anotá los metros de cada uno","int":"RPE 7-8","sug":null},{"sr":"5x3' p2'","obs":"pausa trotando suave; anotá los metros de cada uno","int":"RPE 7-8","sug":null},{"sr":"6x3' p2'","obs":"pausa trotando suave; anotá los metros de cada uno","int":"RPE 7-8","sug":null}]},{"n":"Pasadas 150m","u":null,"w":[{"sr":"4x150m p60''","obs":null,"int":"RPE 8","sug":null},{"sr":"4x150m p60''","obs":null,"int":"RPE 8","sug":null},{"sr":"5x150m p60''","obs":null,"int":"RPE 8","sug":null},{"sr":"5x150m p45''","obs":null,"int":"RPE 8","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas"},{"titulo":"SESION 5 · RESISTENCIA (OPCIONAL)","mov":[{"n":"Ankle mobility","u":"https://www.youtube.com/shorts/hADFNEkh16c"},{"n":"Cat camel","u":"https://www.youtube.com/shorts/zIKMZf7hKio"},{"n":"90/90 hip mobility","u":"https://www.youtube.com/shorts/GC7YJ217uoU"}],"act":[],"tipo":"resistencia","semanas":["SEMANA 1 · 4 al 10/1","SEMANA 2 · 11 al 17/1","SEMANA 3 · 18 al 24/1","SEMANA 4 · 25 al 31/1"],"bloques":[{"n":"B.1","ej":[{"n":"Fartlek 2'/1'","u":null,"w":[{"sr":"5 vueltas","obs":"2' a ritmo moderado + 1' suave = 1 vuelta","int":"RPE 6-7","sug":null},{"sr":"6 vueltas","obs":"2' a ritmo moderado + 1' suave = 1 vuelta","int":"RPE 6-7","sug":null},{"sr":"6 vueltas","obs":"2' a ritmo moderado + 1' suave = 1 vuelta","int":"RPE 6-7","sug":null},{"sr":"7 vueltas","obs":"2' a ritmo moderado + 1' suave = 1 vuelta","int":"RPE 6-7","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series"}],"subtitulo":"JUVENILES BANCO NACIÓN RUGBY · M15 / M16 · ENERO 2027 · Hipertrofia + fuerza · más carga, mismo rango completo","nomen":[["RPE","Escala de percepcion del esfuerzo del 1 al 10"],["RIR","Metodo de repeticiones en reserva (cuantas repeticiones te sobrarian antes de llegar al fallo)"],["SA","Nos referimos a Single Arm (Trabajo a un brazo)"],["SL","Nos referimos a Single leg (Trabajo a una pierna)"],["BW","Nos referimos a Body weight (propio peso corporal)"],["BB","Nos referimos a barbell (BARRA)"],["DB","Nos referimos a dumbell  (MANCUERNA)"],["KB","Nos referimos a ketbell (PESA RUSA)"],["TB","Nos referimos a trap bar (BARRA HEXAGONAL)"],["AMRAP","Nos referimos a as many reps as posible (MAYOR CANTIDAD DE VUELTAS POSIBLE)"],["EMOM","Nos referimos a every minute on a minute (SE COMIENZA EL EJERCICIO CUANDO COMIENZA CADA MINUTO)"],["TC","Nos referimos a time cap (TIEMPO LIMITE QUE TIENE PARA COMPLETARSE UNA SERIE DE EJERCICIOS)"],["FT","Nos referimos a realizar los ejercicios hasta terminarlos (REALIZAR EJERCICIOS MARCADOS Y ANOTAR TIEMPO QUE TARDAMOOS)"],["NUM/NUM","Unilateral (SI APARECE POR EJEMPLO 8/8, SIGNIFICA QUE TENES QUE HACER 8 REPETICIONES DE UN LADO Y 8 DEL OTRO.)"],["PESO UTILIZADO","Peso usado (COLOCAMOS EL PESO TOTAL QUE USAMOS EN LAS SERIES)"],["OBSERVACION","Correciones o detalles en el ejercicio a tener en cuenta"],["PESO SUGERIDO","Peso sugerido (EN PLANES A DISTANCIA, EL PROFESOR COLOCA EL SUPUESTO PESO QUE CREE QUE PUEDE SER EFECTIVO)"],["INTENSIDAD","A que intensidad vamos a trabajar (PUEDE SER PORCENTAJE O MEDIDO POR RPE, RIR)"],["PESO CON BARRAS","Como colocamos el peso (SE COLOCA EL PESO TOTAL, EJ: BARRA 20KG + 10 KILOS POR CADA LADO=40KG)"],["PESO CON MANCUERNA","Como colocamos el peso (SE COLOCA EL PESO TOTAL DE UNA MANCUERNA, EJ: SI HACES BICEP MARTILLO CON LAS DE 10=10"],["PESO CON MANCUERNA X2","Si hacemos un ejercicio que se puede hacer con 1 o 2 mancuenas, EJ: una estocadas, ACLARAR USANDO X2 CUANDO SON 2 MANCUERNAS"],["PESOS SI LAS SERIE ES PIRAMIDAL","( EJ: SI LA SERIES SON 3X10/8/6, UTILIZAR PESO QUE UTILIZAMOS EN CADA SERIE SEGUIDO DE UN (-) EJ: 10K-20K-30K"]]},{"id":"feb27","nombre":"Febrero 27","sesiones":[{"titulo":"SESION 1 · Sentadilla + Press plano","mov":[{"n":"KB ankle dorsiflexion","u":"https://www.youtube.com/watch?v=czUJA9yqfJs"},{"n":"Hips mobility 90/90","u":"https://www.youtube.com/shorts/FM7-7-a0FLg"},{"n":"Bench t-spine extension","u":"https://www.youtube.com/shorts/VfqwqWY9wTs"}],"act":[{"n":"Band monster walk + pogo jumps x10","u":"https://www.youtube.com/shorts/yQEXiPXnbjc"},{"n":"Band pull apart x15","u":"https://www.youtube.com/shorts/SuvO4TBwSu4"},{"n":"Hollow hold 20''","u":"https://www.youtube.com/shorts/pN_YFk4Lx8Q"}],"tipo":"fuerza","semanas":["SEMANA 1 · 1 al 7/2","SEMANA 2 · 8 al 14/2","SEMANA 3 · 15 al 21/2","SEMANA 4 · 22 al 28/2 · test"],"bloques":[{"n":"B.1","ej":[{"n":"Hurdle jumps","u":"https://www.youtube.com/shorts/nw-g75MLJYU","w":[{"sr":"3x4","obs":"vallas bajas, rebote rápido","int":"reactivo","sug":null},{"sr":"4x4","obs":"vallas bajas, rebote rápido","int":"reactivo","sug":null},{"sr":"4x5","obs":"vallas bajas, rebote rápido","int":"reactivo","sug":null},{"sr":"2x4","obs":"vallas bajas, rebote rápido","int":"reactivo","sug":null}]},{"n":"Hurdle jump + box jump","u":"https://www.youtube.com/watch?v=u6X2kjJPR3g","w":[{"sr":"3x3","obs":null,"int":"explosivo","sug":null},{"sr":"3x3","obs":null,"int":"explosivo","sug":null},{"sr":"4x3","obs":null,"int":"explosivo","sug":null},{"sr":"2x3","obs":null,"int":"explosivo","sug":null}]},{"n":"MB lying chest throw","u":"https://www.youtube.com/shorts/tUzihgaYFuc","w":[{"sr":"4x4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4","obs":null,"int":"explosivo","sug":null},{"sr":"5x4","obs":null,"int":"explosivo","sug":null},{"sr":"3x3","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB squat","u":"https://www.youtube.com/shorts/PPmvh7gBTi0","w":[{"sr":"4x6","obs":null,"int":"RIR 2","sug":null},{"sr":"4x6","obs":null,"int":"RIR 2","sug":null},{"sr":"5x5","obs":null,"int":"RIR 2","sug":null},{"sr":"TEST 3RM","obs":"TEST: solo con técnica perfecta; subir de a poco y anotar el mayor peso a 3 reps","int":"3RM","sug":null}]},{"n":"BB bench press","u":"https://www.youtube.com/watch?v=ejI1Nlsul9k","w":[{"sr":"4x6","obs":null,"int":"RIR 2","sug":null},{"sr":"4x6","obs":null,"int":"RIR 2","sug":null},{"sr":"5x5","obs":null,"int":"RIR 2","sug":null},{"sr":"TEST 3RM","obs":"TEST: solo con técnica perfecta; subir de a poco y anotar el mayor peso a 3 reps","int":"3RM","sug":null}]},{"n":"DB 3 point row","u":"https://www.youtube.com/shorts/gDWOPAGf_NM","w":[{"sr":"3x8/8","obs":null,"int":"RIR 2","sug":null},{"sr":"4x8/8","obs":null,"int":"RIR 2","sug":null},{"sr":"4x8/8","obs":null,"int":"RIR 1","sug":null},{"sr":"3x8/8","obs":null,"int":"RIR 3","sug":null}]}]},{"n":"B.3","ej":[{"n":"BB split squat","u":"https://www.youtube.com/shorts/ang4HaTKxPY","w":[{"sr":"3x6/6","obs":"rodilla de atrás casi al piso","int":"RIR 2","sug":null},{"sr":"4x6/6","obs":"rodilla de atrás casi al piso","int":"RIR 2","sug":null},{"sr":"4x6/6","obs":"rodilla de atrás casi al piso","int":"RIR 1","sug":null},{"sr":"3x6/6","obs":"rodilla de atrás casi al piso","int":"RIR 3","sug":null}]},{"n":"Dips","u":"https://www.youtube.com/shorts/_HxxBada6Jw","w":[{"sr":"3xmax","obs":"si pasás de 12, mancuerna entre los pies; si no llegás a 5, con banda","int":"dejar 1-2 en reserva","sug":null},{"sr":"4xmax","obs":"si pasás de 12, mancuerna entre los pies; si no llegás a 5, con banda","int":"dejar 1-2 en reserva","sug":null},{"sr":"4xmax","obs":"si pasás de 12, mancuerna entre los pies; si no llegás a 5, con banda","int":"dejar 1-2 en reserva","sug":null},{"sr":"3xmax","obs":"si pasás de 12, mancuerna entre los pies; si no llegás a 5, con banda","int":"dejar 1-2 en reserva","sug":null}]},{"n":"Band Lateral neck","u":"https://www.youtube.com/shorts/6aH_QYDz-4w","w":[{"sr":"3x10/10","obs":null,"int":null,"sug":null},{"sr":"3x12/12","obs":null,"int":null,"sug":null},{"sr":"3x12/12","obs":null,"int":null,"sug":null},{"sr":"3x10/10","obs":null,"int":null,"sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 2 · Bisagra + Tracción","mov":[{"n":"Couch stretch","u":"https://www.youtube.com/shorts/cVqb6UdfIpM"},{"n":"Cat camel","u":"https://www.youtube.com/shorts/zIKMZf7hKio"},{"n":"Inchworm","u":"https://www.youtube.com/watch?v=0HFXsIMKqUg"}],"act":[{"n":"Iso catch glute bridge x6","u":"https://www.youtube.com/shorts/zBb2feIJ4E8"},{"n":"scapular pull ups x10","u":"https://www.youtube.com/watch?v=pE8PJsWEV7k"},{"n":"Dead bug 10/10","u":"https://www.youtube.com/shorts/fr0kWY9Z-j4"}],"tipo":"fuerza","semanas":["SEMANA 1 · 1 al 7/2","SEMANA 2 · 8 al 14/2","SEMANA 3 · 15 al 21/2","SEMANA 4 · 22 al 28/2 · test"],"bloques":[{"n":"B.1","ej":[{"n":"KB american swing","u":"https://www.youtube.com/watch?v=0kDjIyMUvQc","w":[{"sr":"4x8","obs":"más peso que en enero","int":"explosivo","sug":null},{"sr":"4x8","obs":"más peso que en enero","int":"explosivo","sug":null},{"sr":"4x10","obs":"más peso que en enero","int":"explosivo","sug":null},{"sr":"3x8","obs":"más peso que en enero","int":"explosivo","sug":null}]},{"n":"MB backward throw","u":"https://youtu.be/fU1O_5bfFXY?si=C1kP7xfXuY6MWGIZ","w":[{"sr":"4x4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4","obs":null,"int":"explosivo","sug":null},{"sr":"5x4","obs":null,"int":"explosivo","sug":null},{"sr":"3x3","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB deadlift","u":"https://www.youtube.com/shorts/Uq0Ub5Qwxa4","w":[{"sr":"4x6","obs":"semana 4 más liviano (descarga)","int":"RIR 2","sug":null},{"sr":"4x6","obs":"semana 4 más liviano (descarga)","int":"RIR 2","sug":null},{"sr":"5x5","obs":"semana 4 más liviano (descarga)","int":"RIR 2","sug":null},{"sr":"3x6","obs":"semana 4 más liviano (descarga)","int":"RIR 3","sug":null}]},{"n":"pull ups","u":"https://www.youtube.com/watch?v=aAggnpPyR6E","w":[{"sr":"4xmax","obs":"si no llegás a 3, con banda finita; si pasás de 8, agregá peso","int":"dejar 1 en reserva","sug":null},{"sr":"4xmax","obs":"si no llegás a 3, con banda finita; si pasás de 8, agregá peso","int":"dejar 1 en reserva","sug":null},{"sr":"4xmax","obs":"si no llegás a 3, con banda finita; si pasás de 8, agregá peso","int":"dejar 1 en reserva","sug":null},{"sr":"3xmax","obs":"si no llegás a 3, con banda finita; si pasás de 8, agregá peso","int":"dejar 1 en reserva","sug":null}]},{"n":"DB push press","u":"https://www.youtube.com/shorts/EYOumY8pY2U","w":[{"sr":"4x6","obs":null,"int":"RIR 2","sug":null},{"sr":"4x6","obs":null,"int":"RIR 2","sug":null},{"sr":"5x5","obs":null,"int":"RIR 2","sug":null},{"sr":"3x6","obs":null,"int":"RIR 3","sug":null}]}]},{"n":"B.3","ej":[{"n":"Eccentric nordics","u":"https://www.youtube.com/shorts/g6HRgIeWDwM","w":[{"sr":"3x4","obs":null,"int":"bajada lenta","sug":null},{"sr":"3x5","obs":null,"int":"bajada lenta","sug":null},{"sr":"4x5","obs":null,"int":"bajada lenta","sug":null},{"sr":"3x4","obs":null,"int":"bajada lenta","sug":null}]},{"n":"BB step ups","u":"https://www.youtube.com/shorts/oHUJbAlLSu4","w":[{"sr":"3x6/6","obs":null,"int":"RIR 2","sug":null},{"sr":"4x6/6","obs":null,"int":"RIR 2","sug":null},{"sr":"4x6/6","obs":null,"int":"RIR 1","sug":null},{"sr":"3x6/6","obs":null,"int":"RIR 3","sug":null}]},{"n":"Rope face pull","u":"https://www.youtube.com/shorts/lbt7obncwVs","w":[{"sr":"3x12","obs":null,"int":"RIR 2","sug":null},{"sr":"3x12","obs":null,"int":"RIR 2","sug":null},{"sr":"4x12","obs":null,"int":"RIR 1","sug":null},{"sr":"3x12","obs":null,"int":"RIR 3","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 3 · Cadera + Inclinado + Remo","mov":[{"n":"Ankle CARs","u":"https://www.youtube.com/watch?v=vIDJiMShg4o"},{"n":"dynamic cossack squat","u":"https://www.youtube.com/shorts/MBra8BS_wyc"},{"n":"Thoracic opener","u":"https://www.youtube.com/shorts/skcJ5MRCBj4"}],"act":[{"n":"Band clamshell 12/12","u":"https://www.youtube.com/shorts/Hj-2r7OlXuE"},{"n":"PRone YTW x10","u":"https://www.youtube.com/shorts/HvdLRWBprws"},{"n":"Pallof press iso hold 20''/20''","u":"https://www.youtube.com/shorts/7jdvvEQXLSA"}],"tipo":"fuerza","semanas":["SEMANA 1 · 1 al 7/2","SEMANA 2 · 8 al 14/2","SEMANA 3 · 15 al 21/2","SEMANA 4 · 22 al 28/2 · test"],"bloques":[{"n":"B.1","ej":[{"n":"SL lateral hurdle hop and stick","u":"https://www.youtube.com/watch?v=7aMbZAmd2qY","w":[{"sr":"3x3/3","obs":"valla baja, frenar 2''","int":"explosivo","sug":null},{"sr":"3x4/4","obs":"valla baja, frenar 2''","int":"explosivo","sug":null},{"sr":"4x4/4","obs":"valla baja, frenar 2''","int":"explosivo","sug":null},{"sr":"2x3/3","obs":"valla baja, frenar 2''","int":"explosivo","sug":null}]},{"n":"Intensive lateral bound","u":"https://www.youtube.com/shorts/j0dDDgeC9l4","w":[{"sr":"3x3/3","obs":null,"int":"explosivo","sug":null},{"sr":"4x3/3","obs":null,"int":"explosivo","sug":null},{"sr":"4x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"2x3/3","obs":null,"int":"explosivo","sug":null}]},{"n":"MB shuffle rotational throw","u":"https://www.youtube.com/watch?v=33ug9pepKo8","w":[{"sr":"3x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"4x4/4","obs":null,"int":"explosivo","sug":null},{"sr":"2x4/4","obs":null,"int":"explosivo","sug":null}]}]},{"n":"B.2","ej":[{"n":"BB pause hip thrust","u":"https://www.youtube.com/shorts/mT9o_3ZtFWE","w":[{"sr":"4x6","obs":"pausa 2'' arriba","int":"RIR 2","sug":null},{"sr":"4x6","obs":"pausa 2'' arriba","int":"RIR 2","sug":null},{"sr":"5x5","obs":"pausa 2'' arriba","int":"RIR 2","sug":null},{"sr":"3x6","obs":"pausa 2'' arriba","int":"RIR 3","sug":null}]},{"n":"BB pause incline bench press","u":"https://www.youtube.com/watch?v=Nrl-hp9Xkv4","w":[{"sr":"4x6","obs":"pausa 1'' en el pecho","int":"RIR 2","sug":null},{"sr":"4x6","obs":"pausa 1'' en el pecho","int":"RIR 2","sug":null},{"sr":"5x5","obs":"pausa 1'' en el pecho","int":"RIR 2","sug":null},{"sr":"3x6","obs":"pausa 1'' en el pecho","int":"RIR 3","sug":null}]},{"n":"BB pendlay row","u":"https://www.youtube.com/shorts/tYxEGi7ir4I","w":[{"sr":"4x6","obs":"barra al piso en cada rep","int":"RIR 2","sug":null},{"sr":"4x6","obs":"barra al piso en cada rep","int":"RIR 2","sug":null},{"sr":"5x5","obs":"barra al piso en cada rep","int":"RIR 2","sug":null},{"sr":"3x6","obs":"barra al piso en cada rep","int":"RIR 3","sug":null}]}]},{"n":"B.3","ej":[{"n":"DB SL rumanian deadlift","u":"https://www.youtube.com/shorts/s32cCgmRV3I","w":[{"sr":"3x6/6","obs":"más peso que en enero","int":"RIR 2","sug":null},{"sr":"4x6/6","obs":"más peso que en enero","int":"RIR 2","sug":null},{"sr":"4x6/6","obs":"más peso que en enero","int":"RIR 1","sug":null},{"sr":"3x6/6","obs":"más peso que en enero","int":"RIR 3","sug":null}]},{"n":"DB SA Farmer carry","u":"https://www.youtube.com/shorts/fdRD8FJ0QWs","w":[{"sr":"3x20m/20m","obs":"tronco derecho, que no se incline","int":"pesado","sug":null},{"sr":"3x20m/20m","obs":"tronco derecho, que no se incline","int":"pesado","sug":null},{"sr":"3x25m/25m","obs":"tronco derecho, que no se incline","int":"pesado","sug":null},{"sr":"2x20m/20m","obs":"tronco derecho, que no se incline","int":"pesado","sug":null}]},{"n":"Bear Neck hold","u":"https://www.youtube.com/shorts/ODhLfbVj_2k","w":[{"sr":"3x10''","obs":null,"int":null,"sug":null},{"sr":"3x15''","obs":null,"int":null,"sug":null},{"sr":"3x15''","obs":null,"int":null,"sug":null},{"sr":"3x10''","obs":null,"int":null,"sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas","nota":"La resistencia va en la SESION 4 (y la 5, opcional) de esta hoja."},{"titulo":"SESION 4 · RESISTENCIA","mov":[{"n":"Ankle mobility","u":"https://www.youtube.com/shorts/hADFNEkh16c"},{"n":"Half kneeling hip flexor reach","u":"https://www.youtube.com/watch?v=EzEwkAau3vo"},{"n":"World greatest stretch","u":"https://www.youtube.com/shorts/OCXMbIzYJTQ"}],"act":[{"n":"High knee skipping 2x20m","u":"https://www.youtube.com/shorts/HQ1HU8d31CY"},{"n":"Power skip 2x20m","u":"https://www.youtube.com/shorts/FTiAjEkqdyQ"},{"n":"Linear sprint deceleration x3","u":"https://www.youtube.com/shorts/Dlcq9M-vIpY"}],"tipo":"resistencia","semanas":["SEMANA 1 · 1 al 7/2","SEMANA 2 · 8 al 14/2","SEMANA 3 · 15 al 21/2","SEMANA 4 · 22 al 28/2 · test"],"bloques":[{"n":"B.1","ej":[{"n":"Trote entrada en calor","u":null,"w":[{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null},{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null},{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null},{"sr":"1x10'","obs":null,"int":"RPE 4","sug":null}]},{"n":"Intermitente 15''/15''","u":null,"w":[{"sr":"2x6' p3'","obs":"15'' rápido + 15'' trote suave","int":"RPE 8","sug":null},{"sr":"2x8' p3'","obs":"15'' rápido + 15'' trote suave","int":"RPE 8","sug":null},{"sr":"2x8' p3'","obs":"15'' rápido + 15'' trote suave","int":"RPE 8","sug":null},{"sr":"2x6' p3'","obs":"15'' rápido + 15'' trote suave","int":"RPE 8","sug":null}]},{"n":"Shuttles 20+20m","u":null,"w":[{"sr":"1x5 p30''","obs":"3' entre series; anotá el mejor y el peor tiempo","int":"máxima velocidad","sug":null},{"sr":"2x5 p30''","obs":"3' entre series; anotá el mejor y el peor tiempo","int":"máxima velocidad","sug":null},{"sr":"2x6 p30''","obs":"3' entre series; anotá el mejor y el peor tiempo","int":"máxima velocidad","sug":null},{"sr":"1x6 p30''","obs":"3' entre series; anotá el mejor y el peor tiempo","int":"máxima velocidad","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series","actLabel":"Activación x 2/3 vueltas"},{"titulo":"SESION 5 · RESISTENCIA (OPCIONAL)","mov":[{"n":"Ankle mobility","u":"https://www.youtube.com/shorts/hADFNEkh16c"},{"n":"Cat camel","u":"https://www.youtube.com/shorts/zIKMZf7hKio"},{"n":"90/90 hip mobility","u":"https://www.youtube.com/shorts/GC7YJ217uoU"}],"act":[],"tipo":"resistencia","semanas":["SEMANA 1 · 1 al 7/2","SEMANA 2 · 8 al 14/2","SEMANA 3 · 15 al 21/2","SEMANA 4 · 22 al 28/2 · test"],"bloques":[{"n":"B.1","ej":[{"n":"Sprints 30m","u":null,"w":[{"sr":"6x30m","obs":"pausa completa 1'30'' caminando","int":"máxima velocidad","sug":null},{"sr":"6x30m","obs":"pausa completa 1'30'' caminando","int":"máxima velocidad","sug":null},{"sr":"8x30m","obs":"pausa completa 1'30'' caminando","int":"máxima velocidad","sug":null},{"sr":"6x30m","obs":"pausa completa 1'30'' caminando","int":"máxima velocidad","sug":null}]},{"n":"Trote suave","u":null,"w":[{"sr":"1x15'","obs":"vuelta a la calma","int":"RPE 4","sug":null},{"sr":"1x15'","obs":"vuelta a la calma","int":"RPE 4","sug":null},{"sr":"1x15'","obs":"vuelta a la calma","int":"RPE 4","sug":null},{"sr":"1x15'","obs":"vuelta a la calma","int":"RPE 4","sug":null}]}]}],"movLabel":"Movilidad x 5 reps / 2 series"}],"subtitulo":"JUVENILES BANCO NACIÓN RUGBY · M15 / M16 · FEBRERO 2027 · Fuerza · semana 4 re-test 3RM (sentadilla y press plano)","nomen":[["RPE","Escala de percepcion del esfuerzo del 1 al 10"],["RIR","Metodo de repeticiones en reserva (cuantas repeticiones te sobrarian antes de llegar al fallo)"],["SA","Nos referimos a Single Arm (Trabajo a un brazo)"],["SL","Nos referimos a Single leg (Trabajo a una pierna)"],["BW","Nos referimos a Body weight (propio peso corporal)"],["BB","Nos referimos a barbell (BARRA)"],["DB","Nos referimos a dumbell  (MANCUERNA)"],["KB","Nos referimos a ketbell (PESA RUSA)"],["TB","Nos referimos a trap bar (BARRA HEXAGONAL)"],["AMRAP","Nos referimos a as many reps as posible (MAYOR CANTIDAD DE VUELTAS POSIBLE)"],["EMOM","Nos referimos a every minute on a minute (SE COMIENZA EL EJERCICIO CUANDO COMIENZA CADA MINUTO)"],["TC","Nos referimos a time cap (TIEMPO LIMITE QUE TIENE PARA COMPLETARSE UNA SERIE DE EJERCICIOS)"],["FT","Nos referimos a realizar los ejercicios hasta terminarlos (REALIZAR EJERCICIOS MARCADOS Y ANOTAR TIEMPO QUE TARDAMOOS)"],["NUM/NUM","Unilateral (SI APARECE POR EJEMPLO 8/8, SIGNIFICA QUE TENES QUE HACER 8 REPETICIONES DE UN LADO Y 8 DEL OTRO.)"],["PESO UTILIZADO","Peso usado (COLOCAMOS EL PESO TOTAL QUE USAMOS EN LAS SERIES)"],["OBSERVACION","Correciones o detalles en el ejercicio a tener en cuenta"],["PESO SUGERIDO","Peso sugerido (EN PLANES A DISTANCIA, EL PROFESOR COLOCA EL SUPUESTO PESO QUE CREE QUE PUEDE SER EFECTIVO)"],["INTENSIDAD","A que intensidad vamos a trabajar (PUEDE SER PORCENTAJE O MEDIDO POR RPE, RIR)"],["PESO CON BARRAS","Como colocamos el peso (SE COLOCA EL PESO TOTAL, EJ: BARRA 20KG + 10 KILOS POR CADA LADO=40KG)"],["PESO CON MANCUERNA","Como colocamos el peso (SE COLOCA EL PESO TOTAL DE UNA MANCUERNA, EJ: SI HACES BICEP MARTILLO CON LAS DE 10=10"],["PESO CON MANCUERNA X2","Si hacemos un ejercicio que se puede hacer con 1 o 2 mancuenas, EJ: una estocadas, ACLARAR USANDO X2 CUANDO SON 2 MANCUERNAS"],["PESOS SI LAS SERIE ES PIRAMIDAL","( EJ: SI LA SERIES SON 3X10/8/6, UTILIZAR PESO QUE UTILIZAMOS EN CADA SERIE SEGUIDO DE UN (-) EJ: 10K-20K-30K"]]}];
+
+/* ===== Conexión: Supabase del proyecto (claves públicas por diseño) ===== */
+const SB_URL = 'https://yjopnvjopdjulzuiijbr.supabase.co';
+const SB_KEY = 'sb_publishable_4Z9d98Ba5dqF9btfGMapQg_layo9EHG';
+const LS = 'ent-bna:';
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lsGet = (k, fb) => { try { const v = localStorage.getItem(LS + k); return v === null ? fb : JSON.parse(v); } catch (e) { return fb; } };
+const lsSet = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) {} };
+const hoyStr = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+/* ---------- capa de datos: Supabase, o modo prueba en el celu ---------- */
+let MODO = 'nube';
+const LOCAL = () => lsGet('db', { jugadores: [], registros: [], avisos: [], config: { profe_pin: '123456' } });
+const LOCAL_SET = db => lsSet('db', db);
+
+async function sb(path, opt) {
+  opt = opt || {};
+  const h = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+  if (opt.prefer) h.Prefer = opt.prefer;
+  const res = await fetch(SB_URL + '/rest/v1/' + path, { method: opt.method || 'GET', headers: h, body: opt.body ? JSON.stringify(opt.body) : undefined });
+  const txt = await res.text();
+  if (!res.ok) throw new Error(txt || ('HTTP ' + res.status));
+  return txt ? JSON.parse(txt) : null;
+}
+
+const api = {
+  async probar() {
+    try { await sb('ent_config?select=clave&limit=1'); MODO = 'nube'; }
+    catch (e) { MODO = 'local'; console.warn('Sin base, modo prueba', e); }
+  },
+  async jugadores(todos) {
+    if (MODO === 'local') return LOCAL().jugadores.filter(j => todos || j.activo !== false).sort((a, b) => a.nombre.localeCompare(b.nombre));
+    return sb('ent_jugadores?select=*' + (todos ? '' : '&activo=eq.true') + '&order=nombre');
+  },
+  async guardarJugador(j) {
+    if (MODO === 'local') { const db = LOCAL(); const i = db.jugadores.findIndex(x => x.id === j.id); if (i >= 0) db.jugadores[i] = { ...db.jugadores[i], ...j }; else db.jugadores.push(j); LOCAL_SET(db); return; }
+    await sb('ent_jugadores?on_conflict=id', { method: 'POST', body: [j], prefer: 'resolution=merge-duplicates,return=minimal' });
+  },
+  async registros(jugId) {
+    if (MODO === 'local') return LOCAL().registros.filter(r => !jugId || r.jugador_id === jugId);
+    return sb('ent_registros?select=*' + (jugId ? '&jugador_id=eq.' + encodeURIComponent(jugId) : '') + '&limit=20000');
+  },
+  async guardarRegistro(r) {
+    r.updated_at = new Date().toISOString();
+    if (MODO === 'local') { const db = LOCAL(); const i = db.registros.findIndex(x => x.id === r.id); if (i >= 0) db.registros[i] = r; else db.registros.push(r); LOCAL_SET(db); return; }
+    await sb('ent_registros?on_conflict=id', { method: 'POST', body: [r], prefer: 'resolution=merge-duplicates,return=minimal' });
+  },
+  async borrarRegistro(id) {
+    if (MODO === 'local') { const db = LOCAL(); db.registros = db.registros.filter(x => x.id !== id); LOCAL_SET(db); return; }
+    await sb('ent_registros?id=eq.' + encodeURIComponent(id), { method: 'DELETE', prefer: 'return=minimal' });
+  },
+  async avisos() {
+    if (MODO === 'local') return LOCAL().avisos.slice().sort((a, b) => b.fecha.localeCompare(a.fecha));
+    return sb('ent_avisos?select=*&order=fecha.desc&limit=300');
+  },
+  async crearAviso(a) {
+    a.fecha = new Date().toISOString();
+    if (MODO === 'local') { const db = LOCAL(); a.id = Date.now(); a.leido = false; db.avisos.push(a); LOCAL_SET(db); return; }
+    await sb('ent_avisos', { method: 'POST', body: [a], prefer: 'return=minimal' });
+  },
+  async leerAviso(id) {
+    if (MODO === 'local') { const db = LOCAL(); const a = db.avisos.find(x => x.id === id); if (a) a.leido = true; LOCAL_SET(db); return; }
+    await sb('ent_avisos?id=eq.' + id, { method: 'PATCH', body: { leido: true }, prefer: 'return=minimal' });
+  },
+  async config(k, fb) {
+    if (MODO === 'local') { const v = LOCAL().config[k]; return v === undefined ? fb : v; }
+    const r = await sb('ent_config?select=valor&clave=eq.' + encodeURIComponent(k));
+    return r && r.length ? r[0].valor : fb;
+  },
+  async setConfig(k, v) {
+    if (MODO === 'local') { const db = LOCAL(); db.config[k] = v; LOCAL_SET(db); return; }
+    await sb('ent_config?on_conflict=clave', { method: 'POST', body: [{ clave: k, valor: v }], prefer: 'resolution=merge-duplicates,return=minimal' });
+  }
+};
+
+/* ---------- helpers del plan ---------- */
+const MESES_N = { 1: 'ene', 2: 'feb', 12: 'dic' };
+function semInfo(label, mesIdx) {
+  const partes = String(label).split('·').map(s => s.trim());
+  const m = /(\d+)(?:\/(\d+))?\s+al\s+(\d+)\/(\d+)/.exec(partes[1] || '');
+  let desde = null, hasta = null;
+  if (m) {
+    const mh = +m[4], md = m[2] ? +m[2] : mh;
+    const y = mm => (mm === 12 ? 2026 : 2027);
+    desde = new Date(y(md), md - 1, +m[1]); hasta = new Date(y(mh), mh - 1, +m[3]);
+  }
+  return { n: partes[0].replace(/SEMANA\s*/i, ''), fechas: partes[1] || '', tag: partes[2] || '', desde, hasta };
+}
+PLAN.forEach((m, mi) => {
+  m.weeks = m.sesiones[0].semanas.map(l => semInfo(l, mi));
+  m.sesiones.forEach((s, si) => {
+    const p = s.titulo.split('·');
+    s.num = si + 1;
+    s.nombre = (p[1] || s.titulo).trim().replace(/^RESISTENCIA \(OPCIONAL\)$/, 'Resistencia (opcional)').replace(/^RESISTENCIA$/, 'Resistencia');
+    s.opcional = /OPCIONAL/i.test(s.titulo);
+  });
+});
+const mesDe = id => PLAN.find(m => m.id === id) || PLAN[0];
+const fmtFecha = d => d ? d.getDate() + '/' + (d.getMonth() + 1) : '';
+function semanaHoy() {
+  const t = new Date(); t.setHours(12, 0, 0, 0);
+  for (const m of PLAN) for (let w = 0; w < m.weeks.length; w++) {
+    const x = m.weeks[w]; if (!x.desde) continue;
+    const h = new Date(x.hasta); h.setHours(23, 59, 0, 0);
+    if (t >= x.desde && t <= h) return { mes: m.id, sem: w + 1 };
+  }
+  const primero = PLAN[0].weeks[0].desde;
+  if (primero && t < primero) return { mes: PLAN[0].id, sem: 1 };
+  const u = PLAN[PLAN.length - 1]; return { mes: u.id, sem: u.weeks.length };
+}
+const regId = (jug, mes, ses, sem) => [jug, mes, ses, sem].join('|');
+const numMax = s => {
+  s = String(s || ''); if (!s || /^\s*bw/i.test(s) || /no lo hice/i.test(s)) return null;
+  const ns = (s.match(/\d+(?:[.,]\d+)?/g) || []).map(x => parseFloat(x.replace(',', '.'))).filter(n => !isNaN(n));
+  if (/x\s*2\b/i.test(s) && ns.length) ns.pop();
+  return ns.length ? Math.max(...ns) : null;
+};
+
+/* ---------- estado ---------- */
+const S = {
+  view: 'gate', rol: null, jugId: null, tab: 'entrenar', ptab: 'jugadores',
+  ...semanaHoy(), ses: 1, cat: 'todas', busca: '', nuevoJug: false, verArch: false, guardando: false
+};
+let JUG = [], REG = [], AVISOS = [], TODOS = [];
+let DRAFT = {};
+
+function toast(m) { const t = document.getElementById('toast'); t.textContent = m; t.dataset.on = '1'; clearTimeout(toast._t); toast._t = setTimeout(() => t.dataset.on = '0', 2600); }
+
+/* ---------- arranque ---------- */
+async function boot() {
+  await api.probar();
+  try { JUG = await api.jugadores(); } catch (e) { JUG = []; }
+  const ses = lsGet('sesion', null);
+  if (ses && ses.rol === 'jugador' && JUG.find(j => j.id === ses.jugId)) { await entrarJugador(ses.jugId, 'jugador'); return; }
+  if (ses && ses.rol === 'profe') { await entrarProfe(); return; }
+  draw();
+}
+
+async function entrarJugador(id, rol) {
+  S.rol = rol; S.jugId = id; S.view = 'jugador'; S.tab = 'entrenar';
+  Object.assign(S, semanaHoy()); S.ses = sesionSugerida();
+  if (rol === 'jugador') lsSet('sesion', { rol, jugId: id });
+  draw();
+  try { REG = await api.registros(id); } catch (e) { REG = []; toast('No se pudo leer tu historial. Revisá la conexión.'); }
+  S.ses = sesionSugerida(); DRAFT = {}; draw();
+}
+async function entrarProfe() {
+  S.rol = 'profe'; S.view = 'profe'; lsSet('sesion', { rol: 'profe' });
+  draw(); await recargarProfe();
+}
+async function recargarProfe() {
+  try {
+    const [j, r, a, t] = await Promise.all([api.jugadores(), api.registros(), api.avisos(), api.jugadores(true)]);
+    JUG = j; REG = r; AVISOS = a; TODOS = t;
+  } catch (e) { toast('No se pudo leer la base. Revisá la conexión.'); }
+  draw();
+}
+function sesionSugerida() {
+  const m = mesDe(S.mes);
+  for (const s of m.sesiones) { if (s.opcional) continue; if (!REG.find(r => r.id === regId(S.jugId, S.mes, s.num, S.sem))) return s.num; }
+  return 1;
+}
+
+/* ---------- vistas ---------- */
+function draw() {
+  const app = document.getElementById('app');
+  const banner = MODO === 'local' ? `<div class="nota nota-warn"><strong>Modo prueba.</strong> <span class="dim">Todavía no está creada la base en Supabase (falta correr db/entrenamiento.sql). Lo que cargues queda sólo en este celular.</span></div>` : '';
+  let h = '';
+  if (S.view === 'gate') h = vGate();
+  else if (S.view === 'pinJug') h = vPinJug();
+  else if (S.view === 'pinProfe') h = vPinProfe();
+  else if (S.view === 'jugador') h = vJugador();
+  else if (S.view === 'profe') h = vProfe();
+  app.innerHTML = banner + h;
+  if (S.view === 'pausa-keep') {}
+  pintarPausa();
+}
+
+function vGate() {
+  return `<div class="gate">
+    <div class="hero">
+      <div class="eyebrow">Juveniles Banco Nación · M15 / M16</div>
+      <h1>Gimnasio de<br><em>verano</em></h1>
+      <p>Diciembre a febrero. Tu rutina de cada semana, con los videos de cada ejercicio, y lo que vas levantando.</p>
+    </div>
+    <button class="btn btn-go" style="width:100%;margin-bottom:9px" data-a="ir-jug">Soy jugador</button>
+    <button class="btn" style="width:100%" data-a="ir-profe">Soy el profe</button>
+  </div>`;
+}
+function vPinJug() {
+  return `<div class="gate">
+    <button class="btn-quiet" data-a="gate">← Atrás</button>
+    <div class="hero" style="margin-top:10px">
+      <div class="eyebrow">Juveniles Banco Nación</div>
+      <h1>Dale que<br><em>hoy toca</em></h1>
+      <p>Elegí tu nombre y poné el PIN que te dio el profe.</p>
+    </div>
+    <div class="card">
+      ${JUG.length ? `<div class="field"><label for="who">Nombre</label>
+        <select id="who"><option value="">Elegí tu nombre</option>${JUG.map(j => `<option value="${esc(j.id)}">${esc(j.nombre)}${j.categoria ? ' · ' + esc(j.categoria) : ''}</option>`).join('')}</select></div>
+      <div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 dígitos" autocomplete="off"></div>
+      <button class="btn btn-go" style="width:100%" data-a="check-jug">Entrar</button>
+      <p class="err" id="err"></p>` : `<p class="dim" style="margin:0">Todavía no hay jugadores cargados. El profe los tiene que dar de alta.</p>`}
+    </div></div>`;
+}
+function vPinProfe() {
+  return `<div class="gate">
+    <button class="btn-quiet" data-a="gate">← Atrás</button>
+    <h1 style="margin:8px 0 14px">Profe</h1>
+    <div class="card">
+      <div class="field"><label for="ppin">PIN de profe</label><input id="ppin" type="password" inputmode="numeric" maxlength="8" placeholder="6 dígitos" autocomplete="off"></div>
+      <button class="btn btn-go" style="width:100%" data-a="check-profe">Entrar</button>
+      <p class="err" id="err"></p>
+      ${MODO === 'local' ? '<p class="dim" style="font-size:12.5px;margin:6px 0 0">En modo prueba el PIN es 123456.</p>' : ''}
+    </div></div>`;
+}
+
+/* ---- jugador ---- */
+function vJugador() {
+  const j = (S.rol === 'profe' ? TODOS : JUG).find(x => x.id === S.jugId) || JUG.find(x => x.id === S.jugId);
+  if (!j) return `<div class="empty">No encontré esa ficha.</div>`;
+  const nom = j.nombre.split(' ')[0];
+  const hechas = REG.filter(r => r.hecho).length;
+  const esProfe = S.rol === 'profe';
+  const tabs = [['entrenar', 'Entrenar'], ['progreso', 'Progreso'], ['asistencia', 'Asistencia']].concat(esProfe ? [] : [['avisar', 'Avisar']]).concat([['ayuda', 'Ayuda']]);
+  return `<div class="topline">
+      <div><h1>${esc(esProfe ? j.nombre : 'Hola, ' + nom)}</h1>
+      <p class="dim" style="margin:1px 0 0;font-size:13.5px">${esProfe ? esc((j.categoria || '') + ' · PIN ' + j.pin + ' · ') : ''}${hechas === 0 ? 'Todavía sin sesiones cargadas.' : hechas === 1 ? '1 sesión hecha.' : hechas + ' sesiones hechas.'}</p></div>
+      <div style="display:flex;gap:8px;flex:none">${esProfe ? '<button class="btn btn-sm btn-bad" data-a="baja">Dar de baja</button>' : ''}<button class="btn-quiet" data-a="${esProfe ? 'volver-profe' : 'salir'}">${esProfe ? '← Plantel' : 'Salir'}</button></div></div>
+    <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-a="tab" data-t="${k}" data-on="${S.tab === k ? 1 : 0}">${l}</button>`).join('')}</div>
+    ${S.tab === 'entrenar' ? htmlEntrenar() : S.tab === 'progreso' ? htmlProgreso() : S.tab === 'asistencia' ? htmlAsistencia() : S.tab === 'avisar' ? htmlAvisar() : htmlAyuda()}`;
+}
+
+function pillsMes() {
+  return `<div class="pills">${PLAN.map(m => `<button class="pill" data-a="mes" data-m="${m.id}" data-on="${S.mes === m.id ? 1 : 0}">${esc(m.nombre.replace(/ (\d\d)$/, ' 20$1'))}</button>`).join('')}</div>`;
+}
+function pillsSemana(m, conTick) {
+  if (S.sem > m.weeks.length) S.sem = m.weeks.length;
+  return `<div class="pills">${m.weeks.map((w, i) => {
+    const n = i + 1; const hechas = conTick ? m.sesiones.filter(s => !s.opcional && regHecho(S.jugId, m.id, s.num, n)).length : 0;
+    return `<button class="pill" data-a="sem" data-s="${n}" data-on="${S.sem === n ? 1 : 0}">Sem ${n}<small>${esc(w.fechas)}</small>${w.tag ? `<small>· ${esc(w.tag)}</small>` : ''}${conTick && hechas ? `<span class="tick">${hechas}/4</span>` : ''}</button>`;
+  }).join('')}</div>`;
+}
+const regDe = (jug, mes, ses, sem) => REG.find(r => r.id === regId(jug, mes, ses, sem));
+const regHecho = (jug, mes, ses, sem) => { const r = regDe(jug, mes, ses, sem); return r && r.hecho; };
+
+function valorPrevio(m, s, key, nombre) {
+  // semana anterior del mismo mes, o última semana del mes anterior con el mismo ejercicio
+  for (let w = S.sem - 1; w >= 1; w--) { const r = regDe(S.jugId, m.id, s.num, w); const c = r && r.cargas && r.cargas[key]; if (c && (c.v || c.t)) return { c, txt: 'Sem ' + w }; }
+  const mi = PLAN.indexOf(m);
+  for (let k = mi - 1; k >= 0; k--) {
+    const pm = PLAN[k];
+    for (let w = pm.weeks.length; w >= 1; w--) {
+      const r = regDe(S.jugId, pm.id, s.num, w); if (!r || !r.cargas) continue;
+      const c = Object.values(r.cargas).find(x => x.n === nombre && (x.v || x.t)); if (c) return { c, txt: pm.nombre.split(' ')[0].slice(0, 3) + ' S' + w };
+    }
+  }
+  return null;
+}
+
+function htmlEntrenar() {
+  const m = mesDe(S.mes);
+  const s = m.sesiones[S.ses - 1] || m.sesiones[0];
+  const wi = S.sem - 1;
+  const reg = regDe(S.jugId, m.id, s.num, S.sem);
+  const res = s.tipo === 'resistencia';
+  const d = DRAFT;
+  const val = (key, campo) => d[key] && d[key][campo] !== undefined ? d[key][campo] : (reg && reg.cargas && reg.cargas[key] ? (reg.cargas[key][campo] || '') : '');
+  const estado = reg ? (reg.hecho ? `<span class="ses-estado" data-e="ok">Hecha · ${esc(fmtF(reg.fecha))}</span>` : `<span class="ses-estado" data-e="no">No la hizo</span>`) : `<span class="ses-estado">Pendiente</span>`;
+  const prep = (titulo, items) => items && items.length ? `<div class="sub">${esc(titulo)}</div><div class="prep">${items.map(x => x.u ? `<a class="chip" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener"><span class="play">▶</span>${esc(x.n)}</a>` : `<span class="chip">${esc(x.n)}</span>`).join('')}</div>` : '';
+  return `${pillsMes()}${pillsSemana(m, true)}
+    <div class="pills">${m.sesiones.map(x => `<button class="pill" data-a="ses" data-s="${x.num}" data-on="${s.num === x.num ? 1 : 0}">${x.num} · ${esc(x.nombre)}${regHecho(S.jugId, m.id, x.num, S.sem) ? '<span class="tick">✓</span>' : ''}</button>`).join('')}</div>
+    <div class="card">
+      <div class="ses-h"><div><div class="eyebrow">Sesión ${s.num} · Semana ${S.sem}${m.weeks[wi] && m.weeks[wi].tag ? ' · ' + esc(m.weeks[wi].tag) : ''}</div><h2 style="margin-top:2px">${esc(s.nombre)}</h2></div>${estado}</div>
+      <p class="dim" style="font-size:13px;margin:6px 0 4px">${esc((m.subtitulo || '').split('·').slice(3).join('·').trim())}</p>
+      ${prep(s.movLabel || 'Movilidad', s.mov)}${prep(s.actLabel || 'Activación', s.act)}
+    </div>
+    ${s.bloques.map((b, bi) => `<div class="card blk"><div class="blk-h">${esc(b.n)}</div>
+      ${b.ej.map((e, ei) => {
+        const w = e.w[wi] || {}; const key = 'b' + bi + 'e' + ei; const prev = valorPrevio(m, s, key, e.n);
+        return `<div class="ej">
+          <div class="reps"><div class="reps-n">${esc(w.sr || '—')}</div><div class="reps-l">series × reps</div></div>
+          <div class="ej-c">
+            <div class="ej-n">${e.u ? `<a href="${esc(safeUrl(e.u))}" target="_blank" rel="noopener">${esc(e.n)}</a>` : esc(e.n)}</div>
+            ${e.u ? `<a class="vid" href="${esc(safeUrl(e.u))}" target="_blank" rel="noopener">▶ Ver video</a>` : ''}
+            <div>${w.int ? `<span class="int">${esc(w.int)}</span>` : ''}${w.sug ? `<span class="int">Sugerido: ${esc(w.sug)}</span>` : ''}</div>
+            ${w.obs ? `<div class="obs">${esc(w.obs)}</div>` : ''}
+            ${prev ? `<div class="prev">${esc(prev.txt)}: ${esc(res ? [prev.c.v && prev.c.v + ' km', prev.c.t].filter(Boolean).join(' · ') : prev.c.v)}</div>` : ''}
+          </div>
+          <div class="ej-in">${res
+            ? `<label for="${key}-v">Km</label><input id="${key}-v" data-k="${key}" data-c="v" data-n="${esc(e.n)}" inputmode="decimal" value="${esc(val(key, 'v'))}" placeholder="4,2">
+               <label for="${key}-t">Tiempo / RPE</label><input id="${key}-t" data-k="${key}" data-c="t" data-n="${esc(e.n)}" value="${esc(val(key, 't'))}" placeholder="20' RPE6">`
+            : `<label for="${key}-v">Peso usado</label><input id="${key}-v" data-k="${key}" data-c="v" data-n="${esc(e.n)}" value="${esc(val(key, 'v'))}" placeholder="${/throw|jump|landing|bound|slam|hold|carry|neck|copenhagen|push ups|pull ups/i.test(e.n) ? 'OK' : 'kg'}">`}
+          </div></div>`;
+      }).join('')}</div>`).join('')}
+    ${s.nota ? `<p class="dim" style="font-size:13px;margin:0 4px 12px">${esc(s.nota)}</p>` : ''}
+    <div class="card">
+      <div class="sub">Pausa entre series</div>
+      <div class="pausa" id="pausa"><span class="pausa-t" id="pausa-t">1:30</span>
+        <button class="btn btn-sm" data-a="pausa" data-s="60">60"</button><button class="btn btn-sm" data-a="pausa" data-s="90">90"</button><button class="btn btn-sm" data-a="pausa" data-s="120">2'</button><button class="btn-quiet" data-a="pausa" data-s="0">Parar</button></div>
+    </div>
+    <div class="card">
+      <label class="dolor"><input type="checkbox" id="dolor" ${(d._dolor !== undefined ? d._dolor : reg && reg.dolor) ? 'checked' : ''}> Me dolió algo</label>
+      <div class="field"><label for="nota">Comentario para el profe (opcional)</label><textarea id="nota" placeholder="Ej: la sentadilla me costó, bajé el peso en la última serie">${esc(d._nota !== undefined ? d._nota : (reg && reg.nota) || '')}</textarea></div>
+      <div class="acciones">
+        <button class="btn btn-go" data-a="guardar" ${S.guardando ? 'disabled' : ''}>${S.guardando ? 'Guardando…' : reg && reg.hecho ? 'Actualizar sesión' : 'Guardar: la hice'}</button>
+        <button class="btn" data-a="no-hice" ${S.guardando ? 'disabled' : ''}>No la hice</button>
+        ${reg ? `<button class="btn btn-sm btn-bad" data-a="borrar-reg">Borrar</button>` : ''}
+      </div>
+      <p class="dim" style="font-size:12.5px;margin:10px 0 0">Guardar marca la asistencia de esta sesión en la semana ${S.sem}.</p>
+    </div>`;
+}
+const safeUrl = u => /^https:\/\//i.test(u) ? u : '#';
+const fmtF = f => { if (!f) return ''; const p = String(f).split('-'); return p.length === 3 ? (+p[2]) + '/' + (+p[1]) : f; };
+
+function htmlProgreso() {
+  // agrupa por nombre de ejercicio, en orden cronológico
+  const filas = {};
+  PLAN.forEach(m => m.sesiones.forEach(s => m.weeks.forEach((w, wi) => {
+    const r = regDe(S.jugId, m.id, s.num, wi + 1); if (!r || !r.cargas) return;
+    Object.entries(r.cargas).forEach(([k, c]) => {
+      if (!c || !(c.v || c.t)) return;
+      const n = c.n || k; (filas[n] = filas[n] || { res: s.tipo === 'resistencia', vals: [] }).vals.push({ et: m.nombre.slice(0, 3) + ' S' + (wi + 1), v: c.v, t: c.t, n: numMax(c.v) });
+    });
+  })));
+  const nombres = Object.keys(filas);
+  if (!nombres.length) return `<div class="empty">Cuando cargues pesos en tus sesiones, acá vas a ver cómo vienen subiendo.</div>`;
+  return nombres.map(n => {
+    const f = filas[n]; const nums = f.vals.filter(x => x.n !== null);
+    const mejor = nums.length ? Math.max(...nums.map(x => x.n)) : null;
+    return `<div class="card prog"><div class="prog-h"><h3>${esc(n)}</h3>${mejor !== null ? `<span class="prog-mejor">Mejor: ${esc(String(mejor).replace('.', ','))}${f.res ? ' km' : ' kg'}</span>` : ''}</div>
+      ${nums.length >= 2 ? spark(nums.map(x => x.n)) : ''}
+      <div class="prog-vals">${f.vals.map(x => `<div class="pv"><b>${esc(x.v || '·')}</b>${x.t ? `<span>${esc(x.t)}</span><br>` : ''}<span>${esc(x.et)}</span></div>`).join('')}</div></div>`;
+  }).join('');
+}
+function spark(vs) {
+  const W = 300, H = 46, p = 5; const mn = Math.min(...vs), mx = Math.max(...vs); const r = mx - mn || 1;
+  const pts = vs.map((v, i) => [p + i * (W - 2 * p) / (vs.length - 1), H - p - (v - mn) / r * (H - 2 * p)]);
+  const d = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d} L${last[0].toFixed(1)} ${H} L${p} ${H} Z" fill="var(--or-soft)" stroke="none"/><path d="${d}" fill="none" stroke="var(--or)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="var(--or-tint)"/></svg>`;
+}
+
+function pctMes(jug, m) {
+  let si = 0; m.weeks.forEach((w, wi) => m.sesiones.forEach(s => { if (!s.opcional && regHecho(jug, m.id, s.num, wi + 1)) si++; }));
+  const total = m.weeks.length * m.sesiones.filter(s => !s.opcional).length;
+  return { si, total, pct: total ? Math.round(si / total * 100) : 0 };
+}
+function htmlAsistencia() {
+  return PLAN.map(m => {
+    const p = pctMes(S.jugId, m);
+    return `<div class="card"><div class="prog-h"><h3>${esc(m.nombre.replace(/ (\d\d)$/, ' 20$1'))}</h3><span class="pct" style="color:${colorPct(p.pct)}">${p.pct}%</span></div>
+      <p class="dim" style="font-size:12.5px;margin:2px 0 8px">${p.si} de ${p.total} sesiones obligatorias</p>
+      <div class="tscroll"><table class="t"><thead><tr><th class="l">Sesión</th>${m.weeks.map((w, i) => `<th>S${i + 1}<br><span style="font-weight:400">${esc(w.fechas)}</span></th>`).join('')}</tr></thead>
+      <tbody>${m.sesiones.map(s => `<tr><td class="l">${s.num} · ${esc(s.nombre)}</td>${m.weeks.map((w, wi) => { const r = regDe(S.jugId, m.id, s.num, wi + 1); return `<td>${r ? (r.hecho ? '<span class="c-ok">✓</span>' : '<span class="c-no">✗</span>') : '<span class="c-na">·</span>'}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+  }).join('');
+}
+const colorPct = p => p >= 75 ? 'var(--ok)' : p >= 50 ? 'var(--mid)' : 'var(--bad-lit)';
+
+function htmlAvisar() {
+  return `<div class="card">
+    <h3 style="margin-bottom:10px">Avisale al profe</h3>
+    <div class="field"><label for="av-t">Qué pasó</label><select id="av-t"><option value="dolor">Dolor o molestia</option><option value="falta">No puedo entrenar</option><option value="equipo">Falta material / no tengo gimnasio</option><option value="otro">Otra cosa</option></select></div>
+    <div class="field"><label for="av-x">Contale</label><textarea id="av-x" placeholder="Ej: me duele la rodilla derecha al bajar en la sentadilla"></textarea></div>
+    <button class="btn btn-go" style="width:100%" data-a="avisar">Mandar aviso</button>
+  </div>`;
+}
+function htmlAyuda() {
+  const m = PLAN[0];
+  return `<div class="card"><h3 style="margin-bottom:8px">Cómo cargar</h3>
+    <div class="nomen" style="grid-template-columns:1fr">
+      <div><b>Con barra</b>: peso total, barra + discos. Ej: barra de 20 + 10 de cada lado = 40.</div>
+      <div><b>Mancuernas / pesa rusa</b>: el peso de una. Si usaste dos, agregá x2. Ej: 12,5 x2.</div>
+      <div><b>Si cambiaste de peso</b>: cada serie separada con guion. Ej: 40-45-50.</div>
+      <div><b>Sin peso</b>: BW (peso corporal) o BW+10. Saltos, lanzamientos, cuello y planchas: OK si lo hiciste completo.</div>
+      <div><b>Resistencia</b>: km recorridos (ej: 4,2) y el tiempo con el RPE que sentiste.</div>
+      <div><b>Si te dolió algo</b>: tildá "Me dolió algo" y contalo en el comentario.</div>
+    </div></div>
+    <div class="card"><h3 style="margin-bottom:8px">Nomenclatura</h3><div class="nomen">${(m.nomen || []).map(([a, b]) => `<b>${esc(a)}</b><span>${esc(b)}</span>`).join('')}</div></div>`;
+}
+
+/* ---- profe ---- */
+function vProfe() {
+  const sinLeer = AVISOS.filter(a => !a.leido).length;
+  const tabs = [['jugadores', 'Plantel'], ['asis', 'Asistencia'], ['planilla', 'Planilla'], ['avisos', 'Avisos' + (sinLeer ? ' (' + sinLeer + ')' : '')], ['ajustes', 'Ajustes']];
+  return `<div class="topline"><div><h1>Juveniles M15 / M16</h1><p class="dim" style="margin:1px 0 0;font-size:13.5px">${JUG.length} jugadores activos</p></div>
+    <button class="btn-quiet" data-a="salir">Salir</button></div>
+    <div class="tabs">${tabs.map(([k, l]) => `<button class="tab" data-a="ptab" data-t="${k}" data-on="${S.ptab === k ? 1 : 0}">${l}</button>`).join('')}</div>
+    ${S.ptab === 'jugadores' ? pPlantel() : S.ptab === 'asis' ? pAsis() : S.ptab === 'planilla' ? pPlanilla() : S.ptab === 'avisos' ? pAvisos() : pAjustes()}`;
+}
+function ultimaAct(id) { let u = null; REG.forEach(r => { if (r.jugador_id === id && r.hecho && (!u || (r.fecha || '') > u)) u = r.fecha; }); return u; }
+function diasDesde(f) { if (!f) return null; const d = new Date(f + 'T12:00:00'); return Math.round((Date.now() - d) / 86400000); }
+function filtroCat(lista) { return lista.filter(j => S.cat === 'todas' || j.categoria === S.cat).filter(j => !S.busca || j.nombre.toLowerCase().includes(S.busca.toLowerCase())); }
+function pillsCat() { return `<div class="pills">${['todas', 'M15', 'M16'].map(c => `<button class="pill" data-a="cat" data-c="${c}" data-on="${S.cat === c ? 1 : 0}">${c === 'todas' ? 'Todas' : c}</button>`).join('')}</div>`; }
+function pPlantel() {
+  const m = mesDe(S.mes);
+  const lista = filtroCat(JUG);
+  const dolores = REG.filter(r => r.dolor).length;
+  return `${S.nuevoJug ? `<div class="card"><h3 style="margin-bottom:10px">Nuevo jugador</h3>
+      <div class="row"><div class="field"><label for="nj-n">Nombre y apellido</label><input id="nj-n" placeholder="Nombre Apellido"></div>
+      <div class="field" style="max-width:110px"><label for="nj-c">Categoría</label><select id="nj-c"><option>M15</option><option>M16</option></select></div>
+      <div class="field" style="max-width:100px"><label for="nj-p">PIN</label><input id="nj-p" inputmode="numeric" maxlength="4" value="${String(1000 + Math.floor(Math.random() * 9000))}"></div></div>
+      <div class="row"><button class="btn btn-go btn-sm" data-a="nj-ok">Crear</button><button class="btn btn-sm" data-a="nj-no">Cancelar</button></div></div>`
+    : `<div class="row" style="margin-bottom:12px"><button class="btn btn-go btn-sm" data-a="nj">+ Nuevo jugador</button><button class="btn btn-sm" data-a="recargar">Actualizar</button></div>`}
+    ${dolores ? `<div class="nota nota-bad"><strong>${dolores} ${dolores === 1 ? 'sesión marcada' : 'sesiones marcadas'} con dolor.</strong> <span class="dim">Mirá la pestaña Avisos y la ficha de cada uno.</span></div>` : ''}
+    ${pillsMes()}${pillsCat()}
+    <div class="field"><input id="busca" value="${esc(S.busca)}" placeholder="Buscar por nombre…" aria-label="Buscar"></div>
+    ${lista.length ? lista.map(j => {
+      const p = pctMes(j.id, m); const u = ultimaAct(j.id); const dd = diasDesde(u);
+      const col = dd === null ? 'var(--line)' : dd <= 4 ? 'var(--ok)' : dd <= 9 ? 'var(--mid)' : 'var(--bad)';
+      const dol = REG.filter(r => r.jugador_id === j.id && r.dolor).length;
+      return `<div class="jug"><div style="min-width:0"><h3><span class="punto" style="background:${col}"></span>${esc(j.nombre)}</h3>
+        <p class="dim mono">${esc(j.categoria || '')} · PIN ${esc(j.pin)} · ${u ? 'última ' + esc(fmtF(u)) : 'sin sesiones'}${dol ? ' · ⚠ dolor ' + dol : ''}</p>
+        <div class="barra" title="${p.pct}% asistencia"><i style="width:${p.pct}%;background:${colorPct(p.pct)}"></i></div></div>
+        <div style="display:flex;align-items:center;gap:10px;flex:none"><span class="pct" style="color:${colorPct(p.pct)}">${p.pct}%</span><button class="btn btn-sm" data-a="abrir" data-id="${esc(j.id)}">Abrir</button></div></div>`;
+    }).join('') : `<div class="empty">${JUG.length ? 'Nadie con ese filtro.' : 'Todavía no hay jugadores. Tocá "+ Nuevo jugador" y pasales su PIN.'}</div>`}
+    <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:12px">
+      ${S.verArch ? `<h3 style="font-size:17px;margin-bottom:8px">Dados de baja</h3>${TODOS.filter(j => j.activo === false).map(j => `<div class="jug" style="opacity:.7"><div><h3 style="font-size:17px">${esc(j.nombre)}</h3></div><button class="btn btn-sm" data-a="reactivar" data-id="${esc(j.id)}">Reactivar</button></div>`).join('') || '<p class="dim" style="font-size:13.5px">No hay.</p>'}`
+      : `<button class="btn-quiet" data-a="ver-arch">Ver dados de baja</button>`}
+    </div>`;
+}
+function pAsis() {
+  const m = mesDe(S.mes); const lista = filtroCat(JUG); const obl = m.sesiones.filter(s => !s.opcional);
+  return `${pillsMes()}${pillsCat()}
+    <div class="card" style="padding:12px 10px"><div class="tscroll"><table class="t"><thead><tr><th class="l">Jugador</th>${m.weeks.map((w, i) => `<th>Sem ${i + 1}<br><span style="font-weight:400">${esc(w.fechas)}</span></th>`).join('')}<th>Opc.</th><th>Mes</th></tr></thead>
+    <tbody>${lista.map(j => {
+      const p = pctMes(j.id, m); let opc = 0;
+      const celdas = m.weeks.map((w, wi) => { const n = obl.filter(s => regHecho(j.id, m.id, s.num, wi + 1)).length; if (m.sesiones.some(s => s.opcional && regHecho(j.id, m.id, s.num, wi + 1))) opc++; return `<td class="v" style="color:${n === obl.length ? 'var(--ok)' : n ? 'var(--mid)' : 'var(--dim)'}">${n}/${obl.length}</td>`; }).join('');
+      return `<tr><td class="l"><button class="btn-quiet" style="color:var(--text);text-align:left" data-a="abrir" data-id="${esc(j.id)}">${esc(j.nombre)}</button></td>${celdas}<td class="v">${opc}</td><td class="pct" style="color:${colorPct(p.pct)}">${p.pct}%</td></tr>`;
+    }).join('') || `<tr><td class="l" colspan="9">Sin jugadores.</td></tr>`}</tbody></table></div></div>
+    <p class="dim" style="font-size:12.5px">Cuenta las sesiones 1 a 4 de cada semana. La 5 es opcional y va aparte.</p>`;
+}
+function pPlanilla() {
+  const m = mesDe(S.mes); const s = m.sesiones[S.ses - 1] || m.sesiones[0]; const lista = filtroCat(JUG);
+  const ejs = []; s.bloques.forEach((b, bi) => b.ej.forEach((e, ei) => ejs.push({ key: 'b' + bi + 'e' + ei, n: e.n, b: b.n })));
+  const res = s.tipo === 'resistencia';
+  return `${pillsMes()}${pillsSemana(m, false)}
+    <div class="pills">${m.sesiones.map(x => `<button class="pill" data-a="ses" data-s="${x.num}" data-on="${s.num === x.num ? 1 : 0}">${x.num} · ${esc(x.nombre)}</button>`).join('')}</div>${pillsCat()}
+    <div class="card" style="padding:12px 10px"><div class="tscroll"><table class="t"><thead><tr><th class="l">Jugador</th>${ejs.map(e => `<th style="white-space:normal;min-width:78px">${esc(e.b)}<br>${esc(e.n)}</th>`).join('')}<th>Dolor</th></tr></thead>
+    <tbody>${lista.map(j => { const r = regDe(j.id, m.id, s.num, S.sem);
+      return `<tr><td class="l">${esc(j.nombre)}${r && !r.hecho ? ' <span class="c-no">✗</span>' : ''}</td>${ejs.map(e => { const c = r && r.cargas && r.cargas[e.key]; return `<td class="v">${c ? esc(res ? [c.v, c.t].filter(Boolean).join(' · ') : c.v) || '·' : '<span class="c-na">·</span>'}</td>`; }).join('')}<td>${r && r.dolor ? '<span class="c-no">⚠</span>' : ''}</td></tr>`;
+    }).join('') || `<tr><td class="l">Sin jugadores.</td></tr>`}</tbody></table></div></div>
+    ${lista.filter(j => { const r = regDe(j.id, m.id, s.num, S.sem); return r && r.nota; }).map(j => `<div class="card" style="padding:12px 14px"><strong>${esc(j.nombre)}</strong><p class="dim" style="margin:4px 0 0;font-size:13.5px">${esc(regDe(j.id, m.id, s.num, S.sem).nota)}</p></div>`).join('')}`;
+}
+function pAvisos() {
+  const nom = id => (TODOS.find(j => j.id === id) || {}).nombre || '¿?';
+  const TIPO = { dolor: 'Dolor o molestia', falta: 'No puede entrenar', equipo: 'Material / gimnasio', otro: 'Aviso' };
+  const dolSes = REG.filter(r => r.dolor).sort((a, b) => (b.updated_at || '').localeCompare(a.updated_at || ''));
+  return `${AVISOS.length ? AVISOS.map(a => `<div class="card aviso" data-t="${esc(a.tipo)}" data-leido="${a.leido ? 1 : 0}">
+      <div class="prog-h"><strong>${esc(nom(a.jugador_id))}</strong><span class="dim mono" style="font-size:12px">${esc(new Date(a.fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'numeric' }))}</span></div>
+      <div class="int">${esc(TIPO[a.tipo] || a.tipo)}</div><p style="margin:6px 0 0">${esc(a.texto || '')}</p>
+      ${a.leido ? '' : `<button class="btn btn-sm" style="margin-top:9px" data-a="leido" data-id="${a.id}">Marcar leído</button>`}</div>`).join('') : '<div class="empty">Sin avisos de los jugadores.</div>'}
+    ${dolSes.length ? `<div class="sub" style="margin-top:16px">Sesiones con dolor</div>${dolSes.map(r => { const m = mesDe(r.mes); return `<div class="card aviso" data-t="dolor" style="padding:12px 14px"><strong>${esc(nom(r.jugador_id))}</strong> <span class="dim" style="font-size:13px">· ${esc(m.nombre)} · sem ${r.semana} · sesión ${r.sesion}</span>${r.nota ? `<p style="margin:4px 0 0;font-size:14px">${esc(r.nota)}</p>` : ''}</div>`; }).join('')}` : ''}`;
+}
+function pAjustes() {
+  return `<div class="card"><h3 style="margin-bottom:10px">PIN de profe</h3>
+    <div class="row"><div class="field"><label for="np">Nuevo PIN</label><input id="np" inputmode="numeric" maxlength="8" placeholder="6 dígitos"></div></div>
+    <button class="btn btn-go btn-sm" data-a="cambiar-pin">Guardar PIN</button></div>
+    <div class="card"><h3 style="margin-bottom:6px">Para compartir</h3>
+    <p class="dim" style="font-size:13.5px;margin:0 0 8px">Pasales el link de esta página por WhatsApp. Desde el celu, "Agregar a pantalla de inicio" la deja como app.</p>
+    <div class="row"><input id="link" readonly value="${esc(location.href.split('#')[0])}"><button class="btn btn-sm" data-a="copiar">Copiar</button></div></div>
+    <div class="card"><h3 style="margin-bottom:6px">Base de datos</h3><p class="dim" style="font-size:13.5px;margin:0">${MODO === 'nube' ? 'Conectada a Supabase.' : 'Modo prueba: falta correr db/entrenamiento.sql en Supabase.'}</p></div>`;
+}
+
+/* ---------- pausa ---------- */
+const PAUSA = { fin: 0, int: null, dur: 90 };
+function pintarPausa() {
+  const t = document.getElementById('pausa-t'); if (!t) return;
+  const rest = PAUSA.fin ? Math.max(0, Math.ceil((PAUSA.fin - Date.now()) / 1000)) : PAUSA.dur;
+  t.textContent = Math.floor(rest / 60) + ':' + String(rest % 60).padStart(2, '0');
+  document.getElementById('pausa').dataset.fin = PAUSA.fin && rest === 0 ? '1' : '0';
+  if (PAUSA.fin && rest === 0) { clearInterval(PAUSA.int); PAUSA.int = null; PAUSA.fin = 0; beep(); toast('¡Siguiente serie!'); }
+}
+function beep() { try { const c = new (window.AudioContext || window.webkitAudioContext)(); const o = c.createOscillator(); const g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.value = .15; o.start(); o.stop(c.currentTime + .35); } catch (e) {} try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} }
+
+/* ---------- acciones ---------- */
+function leerDraft() {
+  document.querySelectorAll('.ej-in input').forEach(i => { const k = i.dataset.k; (DRAFT[k] = DRAFT[k] || { n: i.dataset.n })[i.dataset.c] = i.value.trim(); });
+  const d = document.getElementById('dolor'); if (d) DRAFT._dolor = d.checked;
+  const n = document.getElementById('nota'); if (n) DRAFT._nota = n.value;
+}
+async function guardarSesion(hecho) {
+  leerDraft();
+  const m = mesDe(S.mes); const s = m.sesiones[S.ses - 1];
+  const prev = regDe(S.jugId, m.id, s.num, S.sem);
+  const cargas = {};
+  s.bloques.forEach((b, bi) => b.ej.forEach((e, ei) => { const k = 'b' + bi + 'e' + ei; const c = DRAFT[k] || (prev && prev.cargas && prev.cargas[k]); if (c && (c.v || c.t)) cargas[k] = { n: e.n, v: c.v || '', t: c.t || '' }; }));
+  const r = { id: regId(S.jugId, m.id, s.num, S.sem), jugador_id: S.jugId, mes: m.id, sesion: s.num, semana: S.sem, fecha: (prev && prev.fecha) || hoyStr(), hecho, cargas: hecho ? cargas : {}, dolor: !!DRAFT._dolor, nota: (DRAFT._nota || '').trim() || null };
+  S.guardando = true; draw();
+  try {
+    await api.guardarRegistro(r);
+    const i = REG.findIndex(x => x.id === r.id); if (i >= 0) REG[i] = r; else REG.push(r);
+    DRAFT = {}; toast(hecho ? 'Sesión guardada. ¡Bien ahí!' : 'Anotado que no la hiciste.');
+    if (r.dolor && S.rol === 'jugador') toast('Guardada. Avisale al profe qué te dolió.');
+  } catch (e) { console.error(e); toast('No se pudo guardar. Revisá la conexión y probá de nuevo.'); }
+  S.guardando = false; draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  const cambiaVista = ['mes', 'sem', 'ses', 'tab'].includes(a);
+  if (cambiaVista && S.view === 'jugador' && S.tab === 'entrenar') { leerDraft(); if (a !== 'tab') DRAFT = {}; }
+  if (a === 'gate') { S.view = 'gate'; draw(); }
+  else if (a === 'ir-jug') { S.view = 'pinJug'; draw(); }
+  else if (a === 'ir-profe') { S.view = 'pinProfe'; draw(); }
+  else if (a === 'check-jug') {
+    const id = document.getElementById('who').value, pin = document.getElementById('pin').value.trim();
+    const j = JUG.find(x => x.id === id); const err = document.getElementById('err');
+    if (!j) { err.textContent = 'Elegí tu nombre.'; return; }
+    if (String(j.pin) !== pin) { err.textContent = 'PIN incorrecto. Pedíselo al profe.'; return; }
+    await entrarJugador(j.id, 'jugador');
+  }
+  else if (a === 'check-profe') {
+    const pin = document.getElementById('ppin').value.trim(); const err = document.getElementById('err');
+    b.disabled = true; let ok = false;
+    try { ok = pin && pin === String(await api.config('profe_pin', '123456')); } catch (e) { err.textContent = 'No se pudo verificar. Revisá la conexión.'; b.disabled = false; return; }
+    if (!ok) { err.textContent = 'PIN incorrecto.'; b.disabled = false; return; }
+    await entrarProfe();
+  }
+  else if (a === 'salir') { lsSet('sesion', null); S.view = 'gate'; S.rol = null; S.jugId = null; REG = []; draw(); }
+  else if (a === 'tab') { S.tab = b.dataset.t; draw(); }
+  else if (a === 'ptab') { S.ptab = b.dataset.t; draw(); }
+  else if (a === 'mes') { S.mes = b.dataset.m; if (S.view === 'jugador') { S.sem = Math.min(S.sem, mesDe(S.mes).weeks.length); } draw(); }
+  else if (a === 'sem') { S.sem = +b.dataset.s; draw(); }
+  else if (a === 'ses') { S.ses = +b.dataset.s; draw(); }
+  else if (a === 'cat') { S.cat = b.dataset.c; draw(); }
+  else if (a === 'guardar') guardarSesion(true);
+  else if (a === 'no-hice') guardarSesion(false);
+  else if (a === 'borrar-reg') {
+    if (b.dataset.ok !== '1') { b.dataset.ok = '1'; b.textContent = '¿Seguro? Tocá de nuevo'; return; }
+    const id = regId(S.jugId, S.mes, S.ses, S.sem);
+    try { await api.borrarRegistro(id); REG = REG.filter(r => r.id !== id); DRAFT = {}; toast('Sesión borrada.'); } catch (e) { toast('No se pudo borrar.'); }
+    draw();
+  }
+  else if (a === 'pausa') {
+    const s = +b.dataset.s; clearInterval(PAUSA.int); PAUSA.int = null;
+    if (!s) { PAUSA.fin = 0; } else { PAUSA.dur = s; PAUSA.fin = Date.now() + s * 1000; PAUSA.int = setInterval(pintarPausa, 250); }
+    pintarPausa();
+  }
+  else if (a === 'avisar') {
+    const t = document.getElementById('av-t').value, x = document.getElementById('av-x').value.trim();
+    if (!x) { toast('Escribí qué pasó.'); return; }
+    try { await api.crearAviso({ jugador_id: S.jugId, tipo: t, texto: x }); document.getElementById('av-x').value = ''; toast('Aviso enviado al profe.'); } catch (e) { toast('No se pudo mandar. Probá de nuevo.'); }
+  }
+  else if (a === 'nj') { S.nuevoJug = true; draw(); }
+  else if (a === 'nj-no') { S.nuevoJug = false; draw(); }
+  else if (a === 'nj-ok') {
+    const n = document.getElementById('nj-n').value.trim(), c = document.getElementById('nj-c').value, p = document.getElementById('nj-p').value.trim();
+    if (!n) { toast('Poné el nombre.'); return; }
+    if (!/^\d{4}$/.test(p)) { toast('El PIN tiene que ser de 4 números.'); return; }
+    const j = { id: 'j' + Date.now().toString(36), nombre: n, categoria: c, pin: p, activo: true };
+    try { await api.guardarJugador(j); S.nuevoJug = false; toast(n + ' creado. PIN ' + p); await recargarProfe(); } catch (e) { toast('No se pudo crear. ' + (e.message || '').slice(0, 80)); }
+  }
+  else if (a === 'recargar') { await recargarProfe(); toast('Actualizado.'); }
+  else if (a === 'abrir') { S.jugId = b.dataset.id; S.view = 'jugador'; S.tab = 'entrenar'; S.ses = 1; DRAFT = {}; draw(); window.scrollTo(0, 0); }
+  else if (a === 'volver-profe') { S.view = 'profe'; DRAFT = {}; draw(); }
+  else if (a === 'ver-arch') { S.verArch = true; draw(); }
+  else if (a === 'reactivar') { const j = TODOS.find(x => x.id === b.dataset.id); if (j) { await api.guardarJugador({ ...j, activo: true }); await recargarProfe(); } }
+  else if (a === 'baja') { const j = TODOS.find(x => x.id === S.jugId); if (j) { await api.guardarJugador({ ...j, activo: false }); S.view = 'profe'; await recargarProfe(); toast('Dado de baja.'); } }
+  else if (a === 'leido') { await api.leerAviso(+b.dataset.id); const x = AVISOS.find(v => v.id === +b.dataset.id); if (x) x.leido = true; draw(); }
+  else if (a === 'cambiar-pin') { const p = document.getElementById('np').value.trim(); if (!/^\d{4,8}$/.test(p)) { toast('Usá entre 4 y 8 números.'); return; } await api.setConfig('profe_pin', p); toast('PIN actualizado.'); document.getElementById('np').value = ''; }
+  else if (a === 'copiar') { const i = document.getElementById('link'); try { await navigator.clipboard.writeText(i.value); toast('Link copiado.'); } catch (e) { i.select(); } }
+});
+document.addEventListener('input', ev => { if (ev.target.id === 'busca') { S.busca = ev.target.value; const pos = ev.target.selectionStart; draw(); const i = document.getElementById('busca'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter') { if (ev.target.id === 'pin') document.querySelector('[data-a="check-jug"]').click(); if (ev.target.id === 'ppin') document.querySelector('[data-a="check-profe"]').click(); } });
+
+boot();
+</script>
+</body>
+</html>
