@@ -272,7 +272,7 @@ const numMax = s => {
 
 /* ---------- estado ---------- */
 const S = {
-  view: 'gate', rol: null, jugId: null, tab: 'entrenar', ptab: 'jugadores',
+  alta: false, view: 'gate', rol: null, jugId: null, tab: 'entrenar', ptab: 'jugadores',
   ...semanaHoy(), ses: 1, cat: 'todas', busca: '', nuevoJug: false, verArch: false, guardando: false
 };
 let JUG = [], REG = [], AVISOS = [], TODOS = [];
@@ -342,19 +342,28 @@ function vGate() {
   </div>`;
 }
 function vPinJug() {
+  const nuevo = S.alta || !JUG.length;
   return `<div class="gate">
     <button class="btn-quiet" data-a="gate">← Atrás</button>
     <div class="hero" style="margin-top:10px">
       <div class="eyebrow">Juveniles Banco Nación</div>
       <h1>Dale que<br><em>hoy toca</em></h1>
-      <p>Elegí tu nombre y poné el PIN que te dio el profe.</p>
+      <p>${nuevo ? 'Primera vez: anotate con tu nombre y elegí un PIN de 4 números. Con eso entrás siempre.' : 'Elegí tu nombre y poné tu PIN.'}</p>
     </div>
+    ${JUG.length ? `<div class="tabs"><button class="tab" data-a="alta" data-v="0" data-on="${nuevo ? 0 : 1}">Ya me anoté</button><button class="tab" data-a="alta" data-v="1" data-on="${nuevo ? 1 : 0}">Soy nuevo</button></div>` : ''}
     <div class="card">
-      ${JUG.length ? `<div class="field"><label for="who">Nombre</label>
+      ${nuevo ? `<div class="field"><label for="al-n">Nombre y apellido</label><input id="al-n" autocomplete="name" placeholder="Ej: Juan Pérez"></div>
+      <div class="field"><label for="al-c">Categoría</label><select id="al-c"><option value="">Elegí</option><option>M15</option><option>M16</option></select></div>
+      <div class="row"><div class="field"><label for="al-p">Elegí un PIN</label><input id="al-p" type="password" inputmode="numeric" maxlength="4" placeholder="4 números" autocomplete="off"></div>
+      <div class="field"><label for="al-p2">Repetilo</label><input id="al-p2" type="password" inputmode="numeric" maxlength="4" placeholder="4 números" autocomplete="off"></div></div>
+      <button class="btn btn-go" style="width:100%" data-a="alta-ok">Anotarme y entrar</button>
+      <p class="err" id="err"></p>`
+      : `<div class="field"><label for="who">Nombre</label>
         <select id="who"><option value="">Elegí tu nombre</option>${JUG.map(j => `<option value="${esc(j.id)}">${esc(j.nombre)}${j.categoria ? ' · ' + esc(j.categoria) : ''}</option>`).join('')}</select></div>
       <div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 dígitos" autocomplete="off"></div>
       <button class="btn btn-go" style="width:100%" data-a="check-jug">Entrar</button>
-      <p class="err" id="err"></p>` : `<p class="dim" style="margin:0">Todavía no hay jugadores cargados. El profe los tiene que dar de alta.</p>`}
+      <p class="err" id="err"></p>
+      <p class="dim" style="font-size:12.5px;margin:4px 0 0">¿Te olvidaste el PIN? Pedíselo al profe, él lo ve.</p>`}
     </div></div>`;
 }
 function vPinProfe() {
@@ -381,6 +390,7 @@ function vJugador() {
       <div><h1>${esc(esProfe ? j.nombre : 'Hola, ' + nom)}</h1>
       <p class="dim" style="margin:1px 0 0;font-size:13.5px">${esProfe ? esc((j.categoria || '') + ' · PIN ' + j.pin + ' · ') : ''}${hechas === 0 ? 'Todavía sin sesiones cargadas.' : hechas === 1 ? '1 sesión hecha.' : hechas + ' sesiones hechas.'}</p></div>
       <div style="display:flex;gap:8px;flex:none">${esProfe ? '<button class="btn btn-sm btn-bad" data-a="baja">Dar de baja</button>' : ''}<button class="btn-quiet" data-a="${esProfe ? 'volver-profe' : 'salir'}">${esProfe ? '← Plantel' : 'Salir'}</button></div></div>
+    ${esProfe ? `<div class="row" style="margin:-4px 0 14px"><input id="pj" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN" style="max-width:130px" aria-label="Nuevo PIN"><button class="btn btn-sm" data-a="pin-jug">Cambiar PIN</button></div>` : ''}
     <div class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab" role="tab" data-a="tab" data-t="${k}" data-on="${S.tab === k ? 1 : 0}">${l}</button>`).join('')}</div>
     ${S.tab === 'entrenar' ? htmlEntrenar() : S.tab === 'progreso' ? htmlProgreso() : S.tab === 'asistencia' ? htmlAsistencia() : S.tab === 'avisar' ? htmlAvisar() : htmlAyuda()}`;
 }
@@ -567,7 +577,7 @@ function pPlantel() {
         <p class="dim mono">${esc(j.categoria || '')} · PIN ${esc(j.pin)} · ${u ? 'última ' + esc(fmtF(u)) : 'sin sesiones'}${dol ? ' · ⚠ dolor ' + dol : ''}</p>
         <div class="barra" title="${p.pct}% asistencia"><i style="width:${p.pct}%;background:${colorPct(p.pct)}"></i></div></div>
         <div style="display:flex;align-items:center;gap:10px;flex:none"><span class="pct" style="color:${colorPct(p.pct)}">${p.pct}%</span><button class="btn btn-sm" data-a="abrir" data-id="${esc(j.id)}">Abrir</button></div></div>`;
-    }).join('') : `<div class="empty">${JUG.length ? 'Nadie con ese filtro.' : 'Todavía no hay jugadores. Tocá "+ Nuevo jugador" y pasales su PIN.'}</div>`}
+    }).join('') : `<div class="empty">${JUG.length ? 'Nadie con ese filtro.' : 'Todavía no se anotó nadie. Pasales el link: cada uno se anota solo con nombre y PIN.'}</div>`}
     <div style="margin-top:20px;border-top:1px solid var(--line);padding-top:12px">
       ${S.verArch ? `<h3 style="font-size:17px;margin-bottom:8px">Dados de baja</h3>${TODOS.filter(j => j.activo === false).map(j => `<div class="jug" style="opacity:.7"><div><h3 style="font-size:17px">${esc(j.nombre)}</h3></div><button class="btn btn-sm" data-a="reactivar" data-id="${esc(j.id)}">Reactivar</button></div>`).join('') || '<p class="dim" style="font-size:13.5px">No hay.</p>'}`
       : `<button class="btn-quiet" data-a="ver-arch">Ver dados de baja</button>`}
@@ -665,6 +675,32 @@ document.addEventListener('click', async ev => {
     if (String(j.pin) !== pin) { err.textContent = 'PIN incorrecto. Pedíselo al profe.'; return; }
     await entrarJugador(j.id, 'jugador');
   }
+  else if (a === 'alta') { S.alta = b.dataset.v === '1'; draw(); }
+  else if (a === 'alta-ok') {
+    const err = document.getElementById('err');
+    const n = document.getElementById('al-n').value.trim().replace(/\s+/g, ' ');
+    const c = document.getElementById('al-c').value, p = document.getElementById('al-p').value.trim(), p2 = document.getElementById('al-p2').value.trim();
+    if (n.split(' ').length < 2) { err.textContent = 'Poné nombre y apellido.'; return; }
+    if (!c) { err.textContent = 'Elegí tu categoría.'; return; }
+    if (!/^\d{4}$/.test(p)) { err.textContent = 'El PIN tiene que ser de 4 números.'; return; }
+    if (p !== p2) { err.textContent = 'Los dos PIN no coinciden.'; return; }
+    b.disabled = true;
+    try { JUG = await api.jugadores(true); } catch (e) {}
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const ya = JUG.find(x => norm(x.nombre) === norm(n));
+    if (ya) { err.textContent = ya.activo === false ? 'Ese nombre está dado de baja. Hablá con el profe.' : 'Ya hay alguien anotado con ese nombre. Entrá por "Ya me anoté" o pedile el PIN al profe.'; b.disabled = false; JUG = JUG.filter(x => x.activo !== false); return; }
+    const nombre = n.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+    const j = { id: 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nombre, categoria: c, pin: p, activo: true };
+    try { await api.guardarJugador(j); } catch (e) { err.textContent = 'No se pudo anotar. Revisá la conexión y probá de nuevo.'; b.disabled = false; return; }
+    JUG = JUG.filter(x => x.activo !== false).concat(j).sort((x, y) => x.nombre.localeCompare(y.nombre));
+    S.alta = false; toast('¡Listo, ' + nombre.split(' ')[0] + '! Acordate tu PIN.');
+    await entrarJugador(j.id, 'jugador');
+  }
+  else if (a === 'pin-jug') {
+    const p = document.getElementById('pj').value.trim(); if (!/^\d{4}$/.test(p)) { toast('El PIN tiene que ser de 4 números.'); return; }
+    const j = TODOS.find(x => x.id === S.jugId); if (!j) return;
+    try { await api.guardarJugador({ ...j, pin: p }); j.pin = p; const k = JUG.find(x => x.id === j.id); if (k) k.pin = p; toast('PIN cambiado a ' + p); draw(); } catch (e) { toast('No se pudo cambiar.'); }
+  }
   else if (a === 'check-profe') {
     const pin = document.getElementById('ppin').value.trim(); const err = document.getElementById('err');
     b.disabled = true; let ok = false;
@@ -717,7 +753,7 @@ document.addEventListener('click', async ev => {
   else if (a === 'copiar') { const i = document.getElementById('link'); try { await navigator.clipboard.writeText(i.value); toast('Link copiado.'); } catch (e) { i.select(); } }
 });
 document.addEventListener('input', ev => { if (ev.target.id === 'busca') { S.busca = ev.target.value; const pos = ev.target.selectionStart; draw(); const i = document.getElementById('busca'); if (i) { i.focus(); i.setSelectionRange(pos, pos); } } });
-document.addEventListener('keydown', ev => { if (ev.key === 'Enter') { if (ev.target.id === 'pin') document.querySelector('[data-a="check-jug"]').click(); if (ev.target.id === 'ppin') document.querySelector('[data-a="check-profe"]').click(); } });
+document.addEventListener('keydown', ev => { if (ev.key === 'Enter') { if (ev.target.id === 'pin') document.querySelector('[data-a="check-jug"]').click(); if (ev.target.id === 'al-p2') document.querySelector('[data-a="alta-ok"]').click(); if (ev.target.id === 'ppin') document.querySelector('[data-a="check-profe"]').click(); } });
 
 boot();
 </script>
