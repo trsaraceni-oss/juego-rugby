@@ -282,6 +282,8 @@ const numMax = s => {
   return ns.length ? Math.max(...ns) : null;
 };
 
+const normNombre = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ ]/g, ' ').replace(/\s+/g, ' ').trim();
+
 /* ---------- estado ---------- */
 const S = {
   alta: false, view: 'gate', rol: null, jugId: null, tab: 'entrenar', ptab: 'jugadores',
@@ -360,7 +362,7 @@ function vPinJug() {
     <div class="hero" style="margin-top:10px">
       <div class="eyebrow">Juveniles Banco Nación</div>
       <h1>Dale que<br><em>hoy toca</em></h1>
-      <p>${nuevo ? 'Primera vez: anotate con tu nombre y elegí un PIN de 4 números. Con eso entrás siempre.' : 'Elegí tu nombre y poné tu PIN.'}</p>
+      <p>${nuevo ? 'Primera vez: anotate con tu nombre y elegí un PIN de 4 números. Con eso entrás siempre.' : 'Escribí tu nombre y apellido y poné tu PIN.'}</p>
     </div>
     ${JUG.length ? `<div class="tabs"><button class="tab" data-a="alta" data-v="0" data-on="${nuevo ? 0 : 1}">Ya me anoté</button><button class="tab" data-a="alta" data-v="1" data-on="${nuevo ? 1 : 0}">Soy nuevo</button></div>` : ''}
     <div class="card">
@@ -370,8 +372,8 @@ function vPinJug() {
       <div class="field"><label for="al-p2">Repetilo</label><input id="al-p2" type="password" inputmode="numeric" maxlength="4" placeholder="4 números" autocomplete="off"></div></div>
       <button class="btn btn-go" style="width:100%" data-a="alta-ok">Anotarme y entrar</button>
       <p class="err" id="err"></p>`
-      : `<div class="field"><label for="who">Nombre</label>
-        <select id="who"><option value="">Elegí tu nombre</option>${JUG.map(j => `<option value="${esc(j.id)}">${esc(j.nombre)}${j.categoria ? ' · ' + esc(j.categoria) : ''}</option>`).join('')}</select></div>
+      : `<div class="field"><label for="who">Nombre y apellido</label>
+        <input id="who" autocomplete="name" autocapitalize="words" placeholder="Como te anotaste, ej: Juan Pérez"></div>
       <div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 dígitos" autocomplete="off"></div>
       <button class="btn btn-go" style="width:100%" data-a="check-jug">Entrar</button>
       <p class="err" id="err"></p>
@@ -681,10 +683,14 @@ document.addEventListener('click', async ev => {
   else if (a === 'ir-jug') { S.view = 'pinJug'; draw(); }
   else if (a === 'ir-profe') { S.view = 'pinProfe'; draw(); }
   else if (a === 'check-jug') {
-    const id = document.getElementById('who').value, pin = document.getElementById('pin').value.trim();
-    const j = JUG.find(x => x.id === id); const err = document.getElementById('err');
-    if (!j) { err.textContent = 'Elegí tu nombre.'; return; }
-    if (String(j.pin) !== pin) { err.textContent = 'PIN incorrecto. Pedíselo al profe.'; return; }
+    const err = document.getElementById('err');
+    const n = normNombre(document.getElementById('who').value), pin = document.getElementById('pin').value.trim();
+    if (!n) { err.textContent = 'Escribí tu nombre y apellido.'; return; }
+    if (!/^\d{4}$/.test(pin)) { err.textContent = 'El PIN tiene 4 números.'; return; }
+    b.disabled = true;
+    try { JUG = await api.jugadores(); } catch (e) {}
+    const j = JUG.find(x => normNombre(x.nombre) === n && String(x.pin) === pin);
+    if (!j) { err.textContent = 'No coincide el nombre con el PIN. Fijate que esté escrito como cuando te anotaste, o pedile el PIN al profe.'; b.disabled = false; return; }
     await entrarJugador(j.id, 'jugador');
   }
   else if (a === 'alta') { S.alta = b.dataset.v === '1'; draw(); }
@@ -699,7 +705,7 @@ document.addEventListener('click', async ev => {
     b.disabled = true;
     try { JUG = await api.jugadores(true); } catch (e) {}
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const ya = JUG.find(x => norm(x.nombre) === norm(n));
+    const ya = JUG.find(x => normNombre(x.nombre) === normNombre(n));
     if (ya) { err.textContent = ya.activo === false ? 'Ese nombre está dado de baja. Hablá con el profe.' : 'Ya hay alguien anotado con ese nombre. Entrá por "Ya me anoté" o pedile el PIN al profe.'; b.disabled = false; JUG = JUG.filter(x => x.activo !== false); return; }
     const nombre = n.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     const j = { id: 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nombre, categoria: c, pin: p, activo: true };
