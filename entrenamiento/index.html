@@ -419,7 +419,7 @@ function vGate() {
     </div><div class="vert" aria-hidden="true">Rugby Banco</div></header><div class="zz azul"></div>
     <div class="wrap"><div class="gate">
       <button class="btn btn-navy" style="width:100%;margin-bottom:10px" data-a="ir-jug">Soy jugador</button>
-      <button class="btn" style="width:100%" data-a="ir-profe">Soy el profe</button>
+      <button class="btn" style="width:100%" data-a="ir-profe">Soy el entrenador</button>
       <p class="dim" style="font-size:12.5px;text-align:center;margin:18px 0 0">Club Atlético Banco de la Nación Argentina</p>
     </div></div>`;
 }
@@ -439,13 +439,13 @@ function vPinJug() {
       <div class="field"><label for="pin">PIN</label><input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="4 dígitos" autocomplete="off"></div>
       <button class="btn btn-navy" style="width:100%" data-a="check-jug">Entrar</button>
       <p class="err" id="err"></p>
-      <p class="dim" style="font-size:12.5px;margin:4px 0 0">¿Te olvidaste el PIN? Pedíselo al profe, él lo ve.</p>`}
+      <p class="dim" style="font-size:12.5px;margin:4px 0 0">¿Te olvidaste el PIN? Pedíselo al entrenador, él lo ve.</p>`}
     </div></div></div>`;
 }
 function vPinProfe() {
-  return banda({ atras: 'gate', sello: 'Rugby Banco · Cuerpo técnico', titulo: 'Profe' }) + `<div class="wrap"><div class="gate">
+  return banda({ atras: 'gate', sello: 'Rugby Banco · Cuerpo técnico', titulo: 'Entrenador' }) + `<div class="wrap"><div class="gate">
     <div class="card">
-      <div class="field"><label for="ppin">PIN de profe</label><input id="ppin" type="password" inputmode="numeric" maxlength="8" placeholder="6 dígitos" autocomplete="off"></div>
+      <div class="field"><label for="ppin">PIN de entrenador</label><input id="ppin" type="password" inputmode="numeric" maxlength="8" placeholder="6 dígitos" autocomplete="off"></div>
       <button class="btn btn-navy" style="width:100%" data-a="check-profe">Entrar</button>
       <p class="err" id="err"></p>
       ${MODO === 'local' ? '<p class="dim" style="font-size:12.5px;margin:6px 0 0">En modo prueba el PIN es 123456.</p>' : ''}
@@ -537,7 +537,7 @@ function htmlEntrenar() {
     </div>
     <div class="card">
       <label class="dolor"><input type="checkbox" id="dolor" ${(d._dolor !== undefined ? d._dolor : reg && reg.dolor) ? 'checked' : ''}> Me dolió algo</label>
-      <div class="field"><label for="nota">Comentario para el profe (opcional)</label><textarea id="nota" placeholder="Ej: la sentadilla me costó, bajé el peso en la última serie">${esc(d._nota !== undefined ? d._nota : (reg && reg.nota) || '')}</textarea></div>
+      <div class="field"><label for="nota">Comentario para el entrenador (opcional)</label><textarea id="nota" placeholder="Ej: la sentadilla me costó, bajé el peso en la última serie">${esc(d._nota !== undefined ? d._nota : (reg && reg.nota) || '')}</textarea></div>
       <div class="acciones">
         <button class="btn btn-go" data-a="guardar" ${S.guardando ? 'disabled' : ''}>${S.guardando ? 'Guardando…' : reg && reg.hecho ? 'Actualizar sesión' : 'Guardar: la hice'}</button>
         <button class="btn" data-a="no-hice" ${S.guardando ? 'disabled' : ''}>No la hice</button>
@@ -595,7 +595,7 @@ const colorPct = p => p >= 75 ? 'var(--ok)' : p >= 50 ? 'var(--mid)' : 'var(--ba
 
 function htmlAvisar() {
   return `<div class="card">
-    <h3 style="margin-bottom:10px">Avisale al profe</h3>
+    <h3 style="margin-bottom:10px">Avisale al entrenador</h3>
     <div class="field"><label for="av-t">Qué pasó</label><select id="av-t"><option value="dolor">Dolor o molestia</option><option value="falta">No puedo entrenar</option><option value="equipo">Falta material / no tengo gimnasio</option><option value="otro">Otra cosa</option></select></div>
     <div class="field"><label for="av-x">Contale</label><textarea id="av-x" placeholder="Ej: me duele la rodilla derecha al bajar en la sentadilla"></textarea></div>
     <button class="btn btn-go" style="width:100%" data-a="avisar">Mandar aviso</button>
@@ -688,7 +688,7 @@ function pAvisos() {
     ${dolSes.length ? `<div class="sub" style="margin-top:16px">Sesiones con dolor</div>${dolSes.map(r => { const m = mesDe(r.mes); return `<div class="card aviso" data-t="dolor" style="padding:12px 14px"><strong>${esc(nom(r.jugador_id))}</strong> <span class="dim" style="font-size:13px">· ${esc(m.nombre)} · sem ${r.semana} · sesión ${r.sesion}</span>${r.nota ? `<p style="margin:4px 0 0;font-size:14px">${esc(r.nota)}</p>` : ''}</div>`; }).join('')}` : ''}`;
 }
 function pAjustes() {
-  return `<div class="card"><h3 style="margin-bottom:10px">PIN de profe</h3>
+  return `<div class="card"><h3 style="margin-bottom:10px">PIN de entrenador</h3>
     <div class="row"><div class="field"><label for="np">Nuevo PIN</label><input id="np" inputmode="numeric" maxlength="8" placeholder="6 dígitos"></div></div>
     <button class="btn btn-go btn-sm" data-a="cambiar-pin">Guardar PIN</button></div>
     <div class="card"><h3 style="margin-bottom:6px">Para compartir</h3>
@@ -726,7 +726,7 @@ async function guardarSesion(hecho) {
     await api.guardarRegistro(r);
     const i = REG.findIndex(x => x.id === r.id); if (i >= 0) REG[i] = r; else REG.push(r);
     DRAFT = {}; toast(hecho ? 'Sesión guardada. ¡Bien ahí!' : 'Anotado que no la hiciste.');
-    if (r.dolor && S.rol === 'jugador') toast('Guardada. Avisale al profe qué te dolió.');
+    if (r.dolor && S.rol === 'jugador') toast('Guardada. Avisale al entrenador qué te dolió.');
   } catch (e) { console.error(e); toast('No se pudo guardar. Revisá la conexión y probá de nuevo.'); }
   S.guardando = false; draw(); window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -747,7 +747,7 @@ document.addEventListener('click', async ev => {
     b.disabled = true;
     try { JUG = await api.jugadores(); } catch (e) {}
     const j = JUG.find(x => normNombre(x.nombre) === n && String(x.pin) === pin);
-    if (!j) { err.textContent = 'No coincide el nombre con el PIN. Fijate que esté escrito como cuando te anotaste, o pedile el PIN al profe.'; b.disabled = false; return; }
+    if (!j) { err.textContent = 'No coincide el nombre con el PIN. Fijate que esté escrito como cuando te anotaste, o pedile el PIN al entrenador.'; b.disabled = false; return; }
     await entrarJugador(j.id, 'jugador');
   }
   else if (a === 'alta') { S.alta = b.dataset.v === '1'; draw(); }
@@ -763,7 +763,7 @@ document.addEventListener('click', async ev => {
     try { JUG = await api.jugadores(true); } catch (e) {}
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const ya = JUG.find(x => normNombre(x.nombre) === normNombre(n));
-    if (ya) { err.textContent = ya.activo === false ? 'Ese nombre está dado de baja. Hablá con el profe.' : 'Ya hay alguien anotado con ese nombre. Entrá por "Ya me anoté" o pedile el PIN al profe.'; b.disabled = false; JUG = JUG.filter(x => x.activo !== false); return; }
+    if (ya) { err.textContent = ya.activo === false ? 'Ese nombre está dado de baja. Hablá con el entrenador.' : 'Ya hay alguien anotado con ese nombre. Entrá por "Ya me anoté" o pedile el PIN al entrenador.'; b.disabled = false; JUG = JUG.filter(x => x.activo !== false); return; }
     const nombre = n.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
     const j = { id: 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), nombre, categoria: c, pin: p, activo: true };
     try { await api.guardarJugador(j); } catch (e) { err.textContent = 'No se pudo anotar. Revisá la conexión y probá de nuevo.'; b.disabled = false; return; }
@@ -806,7 +806,7 @@ document.addEventListener('click', async ev => {
   else if (a === 'avisar') {
     const t = document.getElementById('av-t').value, x = document.getElementById('av-x').value.trim();
     if (!x) { toast('Escribí qué pasó.'); return; }
-    try { await api.crearAviso({ jugador_id: S.jugId, tipo: t, texto: x }); document.getElementById('av-x').value = ''; toast('Aviso enviado al profe.'); } catch (e) { toast('No se pudo mandar. Probá de nuevo.'); }
+    try { await api.crearAviso({ jugador_id: S.jugId, tipo: t, texto: x }); document.getElementById('av-x').value = ''; toast('Aviso enviado al entrenador.'); } catch (e) { toast('No se pudo mandar. Probá de nuevo.'); }
   }
   else if (a === 'nj') { S.nuevoJug = true; draw(); }
   else if (a === 'nj-no') { S.nuevoJug = false; draw(); }
