@@ -559,7 +559,7 @@ function htmlProgreso() {
       const n = c.n || k; (filas[n] = filas[n] || { res: s.tipo === 'resistencia', vals: [] }).vals.push({ et: m.nombre.slice(0, 3) + ' S' + (wi + 1), v: c.v, t: c.t, n: numMax(c.v) });
     });
   })));
-  const nombres = Object.keys(filas);
+  const nombres = Object.keys(filas).sort((a, b) => (filas[b].vals.some(x => x.n !== null) ? 1 : 0) - (filas[a].vals.some(x => x.n !== null) ? 1 : 0));
   if (!nombres.length) return `<div class="empty">Cuando cargues pesos en tus sesiones, acá vas a ver cómo vienen subiendo.</div>`;
   return nombres.map(n => {
     const f = filas[n]; const nums = f.vals.filter(x => x.n !== null);
