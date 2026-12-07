@@ -363,7 +363,7 @@ function banda(o) {
 /* ---------- estado ---------- */
 const S = {
   grupo: 'M15/M16', alta: false, view: 'gate', rol: null, jugId: null, tab: 'entrenar', ptab: 'jugadores',
-  ...semanaHoy(), ses: 1, cat: 'todas', busca: '', nuevoJug: false, verArch: false, guardando: false
+  ...semanaHoy(), ses: 1, cat: 'todas', anio: 'todos', busca: '', nuevoJug: false, verArch: false, guardando: false
 };
 let JUG = [], REG = [], AVISOS = [], TODOS = [];
 let DRAFT = {};
@@ -669,14 +669,16 @@ function pPlantel() {
     </div>`;
 }
 function pAsis() {
-  const m = mesDe(S.mes); const lista = filtroCat(JUG); const obl = m.sesiones.filter(s => !s.opcional);
-  return `${pillsCat()}${pillsMes()}
-    <div class="card" style="padding:12px 10px"><div class="tscroll"><table class="t"><thead><tr><th class="l">Jugador</th>${m.weeks.map((w, i) => `<th>Sem ${i + 1}<br><span style="font-weight:400">${esc(w.fechas)}</span></th>`).join('')}<th>Opc.</th><th>Mes</th></tr></thead>
+  const m = mesDe(S.mes); const obl = m.sesiones.filter(s => !s.opcional); const todos = S.anio === 'todos';
+  const lista = JUG.filter(j => todos || j.categoria === S.anio).slice().sort((a, b) => (CATS.indexOf(a.categoria) - CATS.indexOf(b.categoria)) || a.nombre.localeCompare(b.nombre, 'es'));
+  const cuenta = c => JUG.filter(j => c === 'todos' || j.categoria === c).length;
+  return `<div class="pills">${['todos'].concat(CATS).map(c => `<button class="pill" data-a="anio" data-c="${c}" data-on="${S.anio === c ? 1 : 0}">${c === 'todos' ? 'Todos' : catL(c)} <span style="opacity:.6">${cuenta(c)}</span></button>`).join('')}</div>${pillsMes()}
+    <div class="card" style="padding:12px 10px"><div class="tscroll"><table class="t"><thead><tr><th class="l">Jugador</th>${todos ? '<th>Año</th>' : ''}${m.weeks.map((w, i) => `<th>Sem ${i + 1}<br><span style="font-weight:400">${esc(w.fechas)}</span></th>`).join('')}<th>Opc.</th><th>Mes</th></tr></thead>
     <tbody>${lista.map(j => {
       const p = pctMes(j.id, m); let opc = 0;
       const celdas = m.weeks.map((w, wi) => { const n = obl.filter(s => regHecho(j.id, m.id, s.num, wi + 1)).length; if (m.sesiones.some(s => s.opcional && regHecho(j.id, m.id, s.num, wi + 1))) opc++; return `<td class="v" style="color:${n === obl.length ? 'var(--ok)' : n ? 'var(--mid)' : 'var(--dim)'}">${n}/${obl.length}</td>`; }).join('');
-      return `<tr><td class="l"><button class="btn-quiet" style="color:var(--text);text-align:left" data-a="abrir" data-id="${esc(j.id)}">${esc(j.nombre)}</button></td>${celdas}<td class="v">${opc}</td><td class="pct" style="color:${colorPct(p.pct)}">${p.pct}%</td></tr>`;
-    }).join('') || `<tr><td class="l" colspan="9">Sin jugadores.</td></tr>`}</tbody></table></div></div>
+      return `<tr><td class="l"><button class="btn-quiet" style="color:var(--text);text-align:left" data-a="abrir" data-id="${esc(j.id)}">${esc(j.nombre)}</button></td>${todos ? `<td class="v">${esc(catL(j.categoria))}</td>` : ''}${celdas}<td class="v">${opc}</td><td class="pct" style="color:${colorPct(p.pct)}">${p.pct}%</td></tr>`;
+    }).join('') || `<tr><td class="l" colspan="10">Sin jugadores de ${todos ? 'ningún año' : esc(catL(S.anio))}.</td></tr>`}</tbody></table></div></div>
     <p class="dim" style="font-size:12.5px">Cuenta las sesiones 1 a 4 de cada semana. La 5 es opcional y va aparte.</p>`;
 }
 function pPlanilla() {
@@ -804,6 +806,7 @@ document.addEventListener('click', async ev => {
   else if (a === 'sem') { S.sem = +b.dataset.s; draw(); }
   else if (a === 'ses') { S.ses = +b.dataset.s; draw(); }
   else if (a === 'cat') { S.cat = b.dataset.c; draw(); }
+  else if (a === 'anio') { S.anio = b.dataset.c; draw(); }
   else if (a === 'grupo') { S.grupo = b.dataset.g; S.cat = 'todas'; usarGrupo(S.grupo); S.ses = Math.min(S.ses, 5); draw(); }
   else if (a === 'guardar') guardarSesion(true);
   else if (a === 'no-hice') guardarSesion(false);
