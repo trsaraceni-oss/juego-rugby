@@ -329,8 +329,15 @@ Object.values(PLANES).forEach(pl => pl.forEach((m, mi) => {
 }));
 const mesDe = id => PLAN.find(m => m.id === id) || PLAN[0];
 const fmtFecha = d => d ? d.getDate() + '/' + (d.getMonth() + 1) : '';
+function hoyAR() {
+  /* fecha de hoy en Argentina, aunque el celu tenga otra zona horaria */
+  try {
+    const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Argentina/Buenos_Aires', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()).split('-').map(Number);
+    return new Date(f[0], f[1] - 1, f[2], 12, 0, 0, 0);
+  } catch (e) { const t = new Date(); t.setHours(12, 0, 0, 0); return t; }
+}
 function semanaHoy() {
-  const t = new Date(); t.setHours(12, 0, 0, 0);
+  const t = hoyAR();
   for (const m of PLAN) for (let w = 0; w < m.weeks.length; w++) {
     const x = m.weeks[w]; if (!x.desde) continue;
     const h = new Date(x.hasta); h.setHours(23, 59, 0, 0);
