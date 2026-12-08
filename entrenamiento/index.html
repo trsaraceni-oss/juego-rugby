@@ -104,6 +104,8 @@ label{display:block;font-size:12.5px;font-weight:600;color:var(--dim);margin:0 0
 .pill:hover{border-color:var(--line2)}
 .pill[data-on="1"]{background:var(--link);color:#fff;border-color:var(--link)}
 .pill small{font-size:11px;font-weight:500;opacity:.75;margin-left:5px}
+.pill .hoy{display:inline-block;margin-left:6px;font-family:var(--f-sello);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;background:var(--acento);color:#fff;border-radius:4px;padding:1px 5px;vertical-align:1px}
+.pill[data-on="1"] .hoy{background:#fff;color:var(--navy)}
 .pill .tick{color:var(--ok);margin-left:6px;font-weight:700}
 .pill[data-on="1"] .tick{color:#fff}
 .tabs{display:flex;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none}
@@ -390,7 +392,7 @@ async function boot() {
 async function entrarJugador(id, rol) {
   const jj = (rol === 'profe' ? TODOS.concat(JUG) : JUG).find(x => x.id === id); usarGrupo(grupoDe(jj && jj.categoria));
   S.rol = rol; S.jugId = id; S.view = 'jugador'; S.tab = 'entrenar';
-  Object.assign(S, semanaHoy()); S.ses = sesionSugerida();
+  Object.assign(S, semanaHoy()); S.dia = hoyAR().toDateString(); S.ses = sesionSugerida();
   if (rol === 'jugador') lsSet('sesion', { rol, jugId: id });
   draw();
   try { REG = await api.registros(id); } catch (e) { REG = []; toast('No se pudo leer tu historial. Revisá la conexión.'); }
@@ -424,6 +426,7 @@ function draw() {
   else if (S.view === 'jugador') h = vJugador();
   else if (S.view === 'profe') h = vProfe();
   app.innerHTML = h.replace('<div class="wrap">', '<div class="wrap">' + banner);
+  app.querySelectorAll('.pills').forEach(p => { const e = p.querySelector('[data-on="1"]'); if (e && p.scrollWidth > p.clientWidth) p.scrollLeft = Math.max(0, e.offsetLeft - p.offsetLeft - (p.clientWidth - e.offsetWidth) / 2); });
   if (S.view === 'pausa-keep') {}
   pintarPausa();
 }
@@ -490,9 +493,10 @@ function pillsMes() {
 }
 function pillsSemana(m, conTick) {
   if (S.sem > m.weeks.length) S.sem = m.weeks.length;
+  const h = semanaHoy();
   return `<div class="pills">${m.weeks.map((w, i) => {
-    const n = i + 1; const hechas = conTick ? m.sesiones.filter(s => !s.opcional && regHecho(S.jugId, m.id, s.num, n)).length : 0;
-    return `<button class="pill" data-a="sem" data-s="${n}" data-on="${S.sem === n ? 1 : 0}">Sem ${n}<small>${esc(w.fechas)}</small>${w.tag ? `<small>· ${esc(w.tag)}</small>` : ''}${conTick && hechas ? `<span class="tick">${hechas}/4</span>` : ''}</button>`;
+    const n = i + 1; const esHoy = h.mes === m.id && h.sem === n; const hechas = conTick ? m.sesiones.filter(s => !s.opcional && regHecho(S.jugId, m.id, s.num, n)).length : 0;
+    return `<button class="pill" data-a="sem" data-s="${n}" data-on="${S.sem === n ? 1 : 0}">${esHoy ? '<span class="hoy" style="margin:0 6px 0 0">Hoy</span>' : ''}Sem ${n}<small>${esc(w.fechas)}</small>${w.tag ? `<small>· ${esc(w.tag)}</small>` : ''}${conTick && hechas ? `<span class="tick">${hechas}/4</span>` : ''}</button>`;
   }).join('')}</div>`;
 }
 const regDe = (jug, mes, ses, sem) => REG.find(r => r.id === regId(jug, mes, ses, sem));
@@ -522,7 +526,10 @@ function htmlEntrenar() {
   const val = (key, campo) => d[key] && d[key][campo] !== undefined ? d[key][campo] : (reg && reg.cargas && reg.cargas[key] ? (reg.cargas[key][campo] || '') : '');
   const estado = reg ? (reg.hecho ? `<span class="ses-estado" data-e="ok">Hecha · ${esc(fmtF(reg.fecha))}</span>` : `<span class="ses-estado" data-e="no">No la hizo</span>`) : `<span class="ses-estado">Pendiente</span>`;
   const prep = (titulo, items) => items && items.length ? `<div class="sub">${esc(titulo)}</div><div class="prep">${items.map(x => x.u ? `<a class="chip" href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener"><span class="play">▶</span>${esc(x.n)}</a>` : `<span class="chip">${esc(x.n)}</span>`).join('')}</div>` : '';
-  return `${pillsMes()}${pillsSemana(m, true)}
+  const hoy = semanaHoy(); const otra = S.rol === 'jugador' && (hoy.mes !== m.id || hoy.sem !== S.sem);
+  const mh = mesDe(hoy.mes), wh = mh.weeks[hoy.sem - 1];
+  const aviso = otra ? `<div class="nota nota-warn" style="display:flex;gap:10px;align-items:center;justify-content:space-between"><span><strong>Estás viendo la Sem ${S.sem} de ${esc(m.nombre.split(' ')[0])}.</strong> <span class="dim">Esta semana es la Sem ${hoy.sem} (${esc(wh.fechas)}). Cargá ahí lo que entrenes hoy.</span></span><button class="btn btn-go btn-sm" style="flex:none" data-a="ir-hoy">Ir a esta semana</button></div>` : '';
+  return `${pillsMes()}${pillsSemana(m, true)}${aviso}
     <div class="pills">${m.sesiones.map(x => `<button class="pill" data-a="ses" data-s="${x.num}" data-on="${s.num === x.num ? 1 : 0}">${x.num} · ${esc(x.nombre)}${regHecho(S.jugId, m.id, x.num, S.sem) ? '<span class="tick">✓</span>' : ''}</button>`).join('')}</div>
     <div class="ses-card">
       <div class="ses-top"><div class="ses-h"><div><div class="eyebrow">Sesión ${s.num} · Semana ${S.sem}${m.weeks[wi] && m.weeks[wi].tag ? ' · ' + esc(m.weeks[wi].tag) : ''}</div><h2>${esc(s.nombre)}</h2></div>${estado}</div>
@@ -811,6 +818,7 @@ document.addEventListener('click', async ev => {
   else if (a === 'ptab') { S.ptab = b.dataset.t; draw(); }
   else if (a === 'mes') { S.mes = b.dataset.m; if (S.view === 'jugador') { S.sem = Math.min(S.sem, mesDe(S.mes).weeks.length); } draw(); }
   else if (a === 'sem') { S.sem = +b.dataset.s; draw(); }
+  else if (a === 'ir-hoy') { Object.assign(S, semanaHoy()); S.ses = sesionSugerida(); DRAFT = {}; draw(); }
   else if (a === 'ses') { S.ses = +b.dataset.s; draw(); }
   else if (a === 'cat') { S.cat = b.dataset.c; draw(); }
   else if (a === 'anio') { S.anio = b.dataset.c; draw(); }
@@ -892,6 +900,12 @@ document.addEventListener('click', ev => {
 }, true);
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') cerrarVideo(); });
 
+function refrescarSemana() {
+  if (S.view !== 'jugador' || S.rol !== 'jugador' || !S.dia || S.dia === hoyAR().toDateString()) return;
+  Object.assign(S, semanaHoy()); S.dia = hoyAR().toDateString(); S.ses = sesionSugerida(); DRAFT = {}; draw();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refrescarSemana(); });
+window.addEventListener('focus', refrescarSemana);
 boot();
 </script>
 </body>
